@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Swapo Scholar - Student Book Marketplace. Buy and sell second-hand academic books at fair prices.">
+<meta name="keywords" content="books, student, marketplace, JEE, NEET, CBSE, academic books, second-hand books, swapo scholar">
+<meta property="og:title" content="Swapo Scholar - Student Book Marketplace">
+<meta property="og:description" content="Don't Let Great Books Gather Dust. Sell your old books. Help a junior. Save money. Learn together.">
+<meta name="theme-color" content="#d946ef">
+<title>Swapo Scholar - Student Book Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: { 50:'#fdf4ff',100:'#fae8ff',200:'#f5d0fe',300:'#f0abfc',400:'#e879f9',500:'#d946ef',600:'#c026d3',700:'#a21caf',800:'#86198f',900:'#701a75' },
+        secondary: { 50:'#fff7ed',100:'#ffedd5',200:'#fed7aa',300:'#fdba74',400:'#fb923c',500:'#f97316',600:'#ea580c',700:'#c2410c',800:'#9a3412',900:'#7c2d12' },
+        accent: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+      },
+      fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['Space Grotesk','sans-serif'] },
+      animation: { float:'float 3s ease-in-out infinite','pulse-soft':'pulse-soft 2s ease-in-out infinite','slide-up':'slide-up 0.5s ease-out','slide-down':'slide-down 0.3s ease-out','fade-in':'fade-in 0.5s ease-out','bounce-in':'bounce-in 0.5s ease-out' },
+      keyframes: {
+        float: { '0%,100%':{transform:'translateY(0px)'}, '50%':{transform:'translateY(-20px)'} },
+        'pulse-soft': { '0%,100%':{opacity:1}, '50%':{opacity:0.7} },
+        'slide-up': { '0%':{transform:'translateY(20px)',opacity:0}, '100%':{transform:'translateY(0)',opacity:1} },
+        'slide-down': { '0%':{transform:'translateY(-10px)',opacity:0}, '100%':{transform:'translateY(0)',opacity:1} },
+        'fade-in': { '0%':{opacity:0}, '100%':{opacity:1} },
+        'bounce-in': { '0%':{transform:'scale(0.3)',opacity:0}, '50%':{transform:'scale(1.05)'}, '70%':{transform:'scale(0.9)'}, '100%':{transform:'scale(1)',opacity:1} },
+      },
+    },
+  },
+};
+</script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',system-ui,sans-serif; background:#f9fafb; color:#111827; transition:all .3s; }
+.dark body, .dark { background:#030712; color:#f3f4f6; }
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background:#f3f4f6; }
+.dark ::-webkit-scrollbar-track { background:#111827; }
+::-webkit-scrollbar-thumb { background:#c026d3; border-radius:20px; }
+::selection { background:#f5d0fe; }
+.dark ::selection { background:#701a75; }
+.gradient-text { background:linear-gradient(135deg,#d946ef,#f97316); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; background:linear-gradient(135deg,#d946ef,#f97316); color:white; font-weight:600; border-radius:12px; transition:all .3s; cursor:pointer; border:none; }
+.btn-primary:hover { opacity:.9; transform:translateY(-1px); }
+.btn-primary:active { transform:scale(.95); }
+.btn-primary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; background:white; color:#c026d3; font-weight:600; border-radius:12px; border:2px solid #d946ef; transition:all .3s; cursor:pointer; }
+.dark .btn-secondary { background:#1f2937; color:#e879f9; border-color:#a21caf; }
+.btn-secondary:hover { background:#fdf4ff; }
+.dark .btn-secondary:hover { background:#374151; }
+.btn-secondary:active { transform:scale(.95); }
+.input-field { width:100%; padding:12px 16px; border-radius:12px; border:2px solid #e5e7eb; background:white; transition:all .3s; outline:none; font-size:14px; }
+.dark .input-field { background:#1f2937; border-color:#4b5563; color:#f3f4f6; }
+.input-field:focus { border-color:#d946ef; }
+.card { background:white; border-radius:16px; box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1); transition:all .3s; }
+.dark .card { background:#1f2937; }
+.section-title { font-size:1.875rem; font-family:'Space Grotesk',sans-serif; font-weight:700; background:linear-gradient(135deg,#d946ef,#f97316); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+@media(min-width:768px){ .section-title { font-size:2.25rem; } }
+.glass { background:rgba(255,255,255,.8); backdrop-filter:blur(12px); }
+.dark .glass { background:rgba(31,41,55,.8); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useCallback, useMemo, useRef, createContext, useContext, createElement: h } = React;
+
+// ============ DATA ============
+const BOOKS = [
+  {id:1,title:"MS Chauhan Organic Chemistry for JEE",author:"MS Chauhan",mrp:899,price:549,condition:"Good",category:"Chemistry",subject:"Organic Chemistry",examType:"JEE",class:"12",description:"Comprehensive organic chemistry book for JEE Advanced and Main.",image:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=500&fit=crop",stock:5,sellerName:"Rahul Sharma",sellerCollege:"IIT Delhi",sellerRating:4.8,listedDate:"2024-01-15",trending:true,recentlyAdded:false,wishlistCount:42,seniorNotes:"Focus on named reactions and mechanisms. I made short notes for each chapter."},
+  {id:2,title:"HC Verma Concepts of Physics Volume 1",author:"HC Verma",mrp:795,price:499,condition:"Excellent",category:"Physics",subject:"Physics",examType:"JEE",class:"11",description:"The go-to book for Class 11 and JEE physics.",image:"https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=500&fit=crop",stock:3,sellerName:"Priya Patel",sellerCollege:"AIIMS Delhi",sellerRating:4.9,listedDate:"2024-02-01",trending:true,recentlyAdded:true,wishlistCount:38,seniorNotes:"Solve every example yourself before looking at the solution."},
+  {id:3,title:"HC Verma Concepts of Physics Volume 2",author:"HC Verma",mrp:795,price:499,condition:"Good",category:"Physics",subject:"Physics",examType:"JEE",class:"12",description:"Complete coverage of Class 12 physics syllabus.",image:"https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=500&fit=crop",stock:2,sellerName:"Amit Kumar",sellerCollege:"IIT Bombay",sellerRating:4.7,listedDate:"2024-01-20",trending:false,recentlyAdded:false,wishlistCount:25,seniorNotes:"Electromagnetism and Optics chapters are crucial."},
+  {id:4,title:"SL Arora Class 11 Physics",author:"SL Arora",mrp:650,price:399,condition:"Fair",category:"Physics",subject:"Physics",examType:"CBSE",class:"11",description:"Comprehensive physics textbook as per CBSE curriculum.",image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&h=500&fit=crop",stock:7,sellerName:"Neha Singh",sellerCollege:"Delhi University",sellerRating:4.5,listedDate:"2024-02-10",trending:false,recentlyAdded:true,wishlistCount:18,seniorNotes:"NCERT first, then SL Arora for numerical practice."},
+  {id:5,title:"SL Arora Class 12 Physics",author:"SL Arora",mrp:700,price:449,condition:"Good",category:"Physics",subject:"Physics",examType:"CBSE",class:"12",description:"Complete Class 12 CBSE physics book.",image:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&h=500&fit=crop",stock:4,sellerName:"Vikram Reddy",sellerCollege:"BITS Pilani",sellerRating:4.6,listedDate:"2024-01-25",trending:false,recentlyAdded:false,wishlistCount:15,seniorNotes:"Focus on derivations - they are frequently asked in CBSE board exams."},
+  {id:6,title:"Arihant JEE PYQ Book",author:"Arihant Experts",mrp:999,price:599,condition:"Excellent",category:"PYQ",subject:"All Subjects",examType:"JEE",class:"12",description:"Previous year questions from JEE Main and Advanced.",image:"https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=400&h=500&fit=crop",stock:6,sellerName:"Sneha Gupta",sellerCollege:"IIT Kanpur",sellerRating:4.9,listedDate:"2024-02-05",trending:true,recentlyAdded:true,wishlistCount:55,seniorNotes:"This is the most important book for JEE. Solve every single PYQ."},
+  {id:7,title:"Arihant NEET PYQ Book",author:"Arihant Experts",mrp:999,price:599,condition:"Good",category:"PYQ",subject:"All Subjects",examType:"NEET",class:"12",description:"Chapter-wise previous year questions for NEET UG.",image:"https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=400&h=500&fit=crop",stock:4,sellerName:"Ananya Verma",sellerCollege:"AIIMS Delhi",sellerRating:4.8,listedDate:"2024-02-12",trending:true,recentlyAdded:true,wishlistCount:47,seniorNotes:"Biology PYQs are most important."},
+  {id:8,title:"NCERT Physics Class 11",author:"NCERT",mrp:230,price:149,condition:"Used",category:"NCERT",subject:"Physics",examType:"CBSE",class:"11",description:"Standard NCERT textbook for Class 11 Physics.",image:"https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop",stock:10,sellerName:"Rohit Joshi",sellerCollege:"IIT Roorkee",sellerRating:4.3,listedDate:"2024-02-15",trending:false,recentlyAdded:true,wishlistCount:12,seniorNotes:"NCERT is non-negotiable. Read each line carefully."},
+  {id:9,title:"NCERT Physics Class 12",author:"NCERT",mrp:230,price:149,condition:"Good",category:"NCERT",subject:"Physics",examType:"CBSE",class:"12",description:"Class 12 Physics NCERT textbook.",image:"https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop",stock:8,sellerName:"Kiran Desai",sellerCollege:"Delhi University",sellerRating:4.4,listedDate:"2024-01-18",trending:false,recentlyAdded:false,wishlistCount:10,seniorNotes:"Modern Physics and Communication Systems are scoring topics."},
+  {id:10,title:"NCERT Chemistry Class 11",author:"NCERT",mrp:220,price:139,condition:"Fair",category:"NCERT",subject:"Chemistry",examType:"CBSE",class:"11",description:"Class 11 Chemistry NCERT covering physical, inorganic and organic chemistry basics.",image:"https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop",stock:12,sellerName:"Meera Nair",sellerCollege:"VIT Vellore",sellerRating:4.2,listedDate:"2024-02-20",trending:false,recentlyAdded:true,wishlistCount:8,seniorNotes:"Inorganic Chemistry in NCERT is exam-ready."},
+  {id:11,title:"NCERT Chemistry Class 12",author:"NCERT",mrp:220,price:139,condition:"Used",category:"NCERT",subject:"Chemistry",examType:"CBSE",class:"12",description:"Class 12 Chemistry NCERT.",image:"https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop",stock:9,sellerName:"Arjun Mehta",sellerCollege:"IIT Guwahati",sellerRating:4.1,listedDate:"2024-01-30",trending:false,recentlyAdded:false,wishlistCount:9,seniorNotes:"Electrochemistry and Chemical Kinetics need extra attention."},
+  {id:12,title:"NCERT Biology Class 11",author:"NCERT",mrp:240,price:149,condition:"Good",category:"NCERT",subject:"Biology",examType:"NEET",class:"11",description:"Class 11 Biology NCERT textbook.",image:"https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop",stock:6,sellerName:"Dr. Priyanka Shah",sellerCollege:"AIIMS Delhi",sellerRating:4.7,listedDate:"2024-02-08",trending:false,recentlyAdded:false,wishlistCount:22,seniorNotes:"Biology NCERT is the Bible for NEET. Read it 3-4 times."},
+  {id:13,title:"NCERT Biology Class 12",author:"NCERT",mrp:240,price:149,condition:"Excellent",category:"NCERT",subject:"Biology",examType:"NEET",class:"12",description:"Class 12 Biology NCERT.",image:"https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=500&fit=crop",stock:5,sellerName:"Shreya Kapoor",sellerCollege:"NEET Topper 2024",sellerRating:4.9,listedDate:"2024-02-18",trending:true,recentlyAdded:true,wishlistCount:35,seniorNotes:"Genetics and Biotechnology chapters are high-weightage."},
+  {id:14,title:"Cengage Physics Series",author:"Cengage Learning",mrp:1500,price:899,condition:"Good",category:"Cengage",subject:"Physics",examType:"JEE",class:"12",description:"Complete Cengage Physics series for JEE Advanced.",image:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=500&fit=crop",stock:2,sellerName:"Aditya Tiwari",sellerCollege:"IIT Bombay",sellerRating:4.8,listedDate:"2024-01-10",trending:true,recentlyAdded:false,wishlistCount:32,seniorNotes:"Use Cengage only after completing NCERT and HC Verma."},
+  {id:15,title:"Cengage Chemistry Series",author:"Cengage Learning",mrp:1500,price:899,condition:"Excellent",category:"Cengage",subject:"Chemistry",examType:"JEE",class:"12",description:"Comprehensive Cengage Chemistry for JEE Advanced.",image:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=500&fit=crop",stock:1,sellerName:"Divya Agarwal",sellerCollege:"IIT Delhi",sellerRating:4.9,listedDate:"2024-02-03",trending:false,recentlyAdded:false,wishlistCount:28,seniorNotes:"Physical Chemistry problems in Cengage are excellent."},
+  {id:16,title:"Cengage Mathematics Series",author:"Cengage Learning",mrp:1500,price:899,condition:"Good",category:"Cengage",subject:"Mathematics",examType:"JEE",class:"12",description:"Complete Cengage Mathematics for JEE Advanced.",image:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=500&fit=crop",stock:3,sellerName:"Karan Malhotra",sellerCollege:"IIT Kanpur",sellerRating:4.7,listedDate:"2024-02-14",trending:true,recentlyAdded:true,wishlistCount:30,seniorNotes:"Calculus section is top-notch."},
+  {id:17,title:"Errorless Physics",author:"Universal Book",mrp:595,price:349,condition:"Fair",category:"Errorless",subject:"Physics",examType:"JEE",class:"12",description:"Errorless Physics book with previous year questions.",image:"https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=400&h=500&fit=crop",stock:8,sellerName:"Pooja Yadav",sellerCollege:"BITS Goa",sellerRating:4.4,listedDate:"2024-02-22",trending:false,recentlyAdded:true,wishlistCount:14,seniorNotes:"Good for quick revision before exams."},
+  {id:18,title:"Errorless Chemistry",author:"Universal Book",mrp:595,price:349,condition:"Good",category:"Errorless",subject:"Chemistry",examType:"JEE",class:"12",description:"Comprehensive errorless chemistry with solved problems.",image:"https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=400&h=500&fit=crop",stock:6,sellerName:"Sarthak Jain",sellerCollege:"IIT Hyderabad",sellerRating:4.5,listedDate:"2024-01-28",trending:false,recentlyAdded:false,wishlistCount:16,seniorNotes:"Use for practicing numerical problems."},
+  {id:19,title:"Errorless Biology",author:"Universal Book",mrp:595,price:349,condition:"Excellent",category:"Errorless",subject:"Biology",examType:"NEET",class:"12",description:"Errorless Biology for NEET with previous year questions.",image:"https://images.unsplash.com/photo-1550399105-c4db5fb85c18?w=400&h=500&fit=crop",stock:4,sellerName:"Isha Verma",sellerCollege:"AIIMS Jodhpur",sellerRating:4.6,listedDate:"2024-02-25",trending:false,recentlyAdded:true,wishlistCount:20,seniorNotes:"Good source for MCQ practice."},
+];
+const CONDITIONS = ["Excellent","Good","Fair","Used"];
+const EXAMS = ["JEE","NEET","CBSE"];
+const CLASSES = ["10","11","12"];
+const SUBJECTS = ["Physics","Chemistry","Biology","Mathematics","All Subjects","Organic Chemistry"];
+
+const CATEGORIES = [
+  {id:1,name:"JEE Preparation",icon:"📐",description:"IIT JEE Main & Advanced books",color:"from-purple-500 to-pink-500",count:8,examType:"JEE"},
+  {id:2,name:"NEET Preparation",icon:"🩺",description:"NEET UG & AIIMS books",color:"from-green-500 to-teal-500",count:5,examType:"NEET"},
+  {id:3,name:"Class 12 CBSE",icon:"📘",description:"Class 12 board exam books",color:"from-blue-500 to-indigo-500",count:6,examType:"CBSE",class:"12"},
+  {id:4,name:"Class 11 CBSE",icon:"📗",description:"Class 11 foundation books",color:"from-amber-500 to-orange-500",count:4,examType:"CBSE",class:"11"},
+  {id:5,name:"NCERT Textbooks",icon:"📖",description:"Official NCERT textbooks",color:"from-red-500 to-rose-500",count:6},
+  {id:6,name:"Physics",icon:"⚛️",description:"Physics books & guides",color:"from-cyan-500 to-blue-500",count:7,subject:"Physics"},
+  {id:7,name:"Chemistry",icon:"🧪",description:"Chemistry books & guides",color:"from-emerald-500 to-green-500",count:5,subject:"Chemistry"},
+  {id:8,name:"Biology",icon:"🧬",description:"Biology books & guides",color:"from-lime-500 to-green-500",count:3,subject:"Biology"},
+  {id:9,name:"Mathematics",icon:"📐",description:"Mathematics books & guides",color:"from-violet-500 to-purple-500",count:2,subject:"Mathematics"},
+  {id:10,name:"PYQ Books",icon:"📝",description:"Previous year question banks",color:"from-yellow-500 to-amber-500",count:2},
+];
+
+const TESTIMONIALS = [
+  {id:1,name:"Arjun Mehta",role:"IIT Bombay, CSE 1st Year",avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",text:"Swapo Scholar helped me sell my JEE books to a junior who really needed them. Got a fair price and made a friend!",rating:5},
+  {id:2,name:"Ananya Sharma",role:"AIIMS Delhi, MBBS 1st Year",avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",text:"I bought my NEET books from seniors through Swapo Scholar. Saved over ₹3000 and got valuable tips!",rating:5},
+  {id:3,name:"Rahul Verma",role:"Class 12, CBSE Topper",avatar:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",text:"Found rare reference books that were out of stock everywhere. The senior shared his handwritten notes too!",rating:5},
+  {id:4,name:"Priya Patel",role:"IIT Delhi, 2nd Year",avatar:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",text:"I've sold 3 sets of books and bought 2. The community is amazing!",rating:5},
+  {id:5,name:"Neha Singh",role:"NEET 2024, MBBS at AIIMS",avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",text:"The senior guidance I got along with the books was invaluable. Worth more than the books themselves!",rating:5},
+  {id:6,name:"Vikram Reddy",role:"BITS Pilani, 1st Year",avatar:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",text:"Finally a platform that understands student needs. Fair prices, genuine sellers!",rating:5},
+];
+
+const FAQS = [
+  {id:1,q:"How do I list my books for sale?",a:"Simply create an account, click on 'Sell Books', fill in the details, and submit. Your listing will be reviewed and published shortly!"},
+  {id:2,q:"How do I know the books are genuine?",a:"Swapo Scholar has a community-based trust system. Check seller ratings and reviews before purchasing."},
+  {id:3,q:"What if the book condition doesn't match?",a:"We recommend meeting in person to inspect the book before payment. Our rating system encourages seller honesty."},
+  {id:4,q:"How do I pay for books?",a:"Payment is directly between you and the seller. We recommend UPI, bank transfer, or cash on delivery."},
+  {id:5,q:"How does shipping work?",a:"You can arrange shipping directly with the seller or opt for local pickup on campus."},
+  {id:6,q:"Can I return a book I bought?",a:"Returns are handled between buyer and seller. Most sellers offer a 3-day return window."},
+  {id:7,q:"Are there any listing fees?",a:"No! Swapo Scholar is completely free for students to list and buy books."},
+  {id:8,q:"How do I contact a seller?",a:"View the seller's details on the book listing page and reach out to them directly."},
+];
+
+const SENIOR_STORIES = [
+  {id:1,name:"Ishaan Gupta",avatar:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",title:"JEE Advanced AIR 42",category:"jee",quote:"Consistency beats intensity. Study 6 hours every day instead of 12 hours on weekends.",story:"My JEE journey taught me one thing - it's not about how many hours you study, but how effectively you use them.",tips:["Complete NCERT before touching any reference book","Practice at least 10 years of PYQs","Make revision notes for every chapter","Take mock tests every Sunday","Focus on understanding concepts, not memorizing"],bookIds:[1,2,6,14]},
+  {id:2,name:"Aanya Patel",avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",title:"NEET AIR 156",category:"neet",quote:"Biology is your best friend in NEET. Master NCERT and you're 60% there.",story:"When I started NEET preparation, I was overwhelmed. But I broke it down strategically.",tips:["Read NCERT Biology 5 times","Solve 100 MCQs daily","Focus on high-weightage chapters first","Use mnemonics for biology","Take full-length mock tests weekly"],bookIds:[7,12,13,19]},
+  {id:3,name:"Rohan Deshmukh",avatar:"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",title:"Class 12 CBSE 98.6%",category:"cbse-12",quote:"Board exams test your presentation skills as much as your knowledge.",story:"Scoring 98.6% in CBSE Class 12 wasn't easy. The secret was writing practice.",tips:["Write answers neatly with proper headings","Highlight key terms and formulas","Practice previous year board papers","Use diagrams and flowcharts","15 mins reading time is crucial"],bookIds:[5,9,11,13]},
+  {id:4,name:"Sneha Kapoor",avatar:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",title:"Class 10 CBSE 97.8%",category:"cbse-10",quote:"Class 10 is where you build your study habits for life.",story:"Class 10 boards were my first big exam. I learned that consistency and smart work matter.",tips:["Make your own revision notes","Use diagrams and mind maps for science","Practice math problems daily","Read NCERT at least twice","Don't ignore internal assessments!"],bookIds:[4,8,10,12]},
+];
+
+const STUDY_RESOURCES = [
+  {id:1,title:"JEE Main 2026 Complete Syllabus",category:"JEE",downloads:1523},
+  {id:2,title:"NEET 2026 Biology Flashcards",category:"NEET",downloads:2341},
+  {id:3,title:"CBSE Class 12 Physics Formula Sheet",category:"CBSE",downloads:3120},
+  {id:4,title:"Organic Chemistry Reaction Map",category:"Chemistry",downloads:1890},
+  {id:5,title:"Weekly Study Planner Template",category:"General",downloads:4567},
+];
+
+// ============ SVG ICONS ============
+const Svg = { h };
+const I = { h };
+function IconHeart({filled,className}) { return h('svg',{viewBox:"0 0 24 24",className:`w-5 h-5 ${className||''}`,fill:filled?"currentColor":"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"})); }
+function IconCart() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"})); }
+function IconStar({filled}) { return h('svg',{viewBox:"0 0 24 24",className:`w-4 h-4 ${filled?'text-yellow-400':''}`,fill:filled?"currentColor":"none",stroke:filled?"none":"currentColor",strokeWidth:2},h('path',{d:"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"})); }
+function IconTrash() { return h('svg',{viewBox:"0 0 24 24",className:"w-4 h-4",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"})); }
+function IconPlus() { return h('svg',{viewBox:"0 0 24 24",className:"w-3.5 h-3.5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M12 5v14M5 12h14"})); }
+function IconMinus() { return h('svg',{viewBox:"0 0 24 24",className:"w-3.5 h-3.5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M5 12h14"})); }
+function IconCheck() { return h('svg',{viewBox:"0 0 24 24",className:"w-4 h-4",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M20 6L9 17l-5-5"})); }
+function IconSun() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 6a6 6 0 100 12 6 6 0 000-12z"})); }
+function IconMoon() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"})); }
+function IconMenu() { return h('svg',{viewBox:"0 0 24 24",className:"w-6 h-6",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M3 12h18M3 6h18M3 18h18"})); }
+function IconX() { return h('svg',{viewBox:"0 0 24 24",className:"w-6 h-6",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M18 6L6 18M6 6l12 12"})); }
+function IconSearch() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('circle',{cx:11,cy:11,r:8}),h('path',{d:"M21 21l-4.35-4.35"})); }
+function IconArrowLeft() { return h('svg',{viewBox:"0 0 24 24",className:"w-4 h-4",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M19 12H5M12 19l-7-7 7-7"})); }
+function IconShoppingBag() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"})); }
+function IconUser() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 3a4 4 0 100 8 4 4 0 000-8z"})); }
+function IconClock() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('circle',{cx:12,cy:12,r:10}),h('path',{d:"M12 6v6l4 2"})); }
+function IconShield() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"})); }
+function IconMail() { return h('svg',{viewBox:"0 0 24 24",className:"w-6 h-6",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"}),h('polyline',{points:"22,6 12,13 2,6"})); }
+function IconPhone() { return h('svg',{viewBox:"0 0 24 24",className:"w-6 h-6",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"})); }
+function IconLocation() { return h('svg',{viewBox:"0 0 24 24",className:"w-6 h-6",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"}),h('circle',{cx:12,cy:10,r:3})); }
+function IconBookOpen() { return h('svg',{viewBox:"0 0 24 24",className:"w-5 h-5",fill:"none",stroke:"currentColor",strokeWidth:2},h('path',{d:"M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"})); }
+
+// ============ APP CONTEXT ============
+const AppCtx = createContext();
+function AppProvider({children}) {
+  const [cart,setCart] = useState(()=>{try{return JSON.parse(localStorage.getItem('swCart')||'[]')}catch{return[]}});
+  const [wishlist,setWishlist] = useState(()=>{try{return JSON.parse(localStorage.getItem('swWish')||'[]')}catch{return[]}});
+  const [dark,setDark] = useState(()=>{try{return JSON.parse(localStorage.getItem('swDark')||'false')}catch{return false}});
+  const [toast,setToast] = useState(null);
+  const [searchQ,setSearchQ] = useState('');
+  const [route,setRoute] = useState('home');
+  const [routeParams,setRouteParams] = useState({});
+
+  useEffect(()=>{localStorage.setItem('swCart',JSON.stringify(cart))},[cart]);
+  useEffect(()=>{localStorage.setItem('swWish',JSON.stringify(wishlist))},[wishlist]);
+  useEffect(()=>{localStorage.setItem('swDark',JSON.stringify(dark));document.documentElement.classList.toggle('dark',dark)},[dark]);
+
+  const showToast = useCallback((msg,type='success')=>{setToast({msg,type});setTimeout(()=>setToast(null),3000)},[]);
+
+  const navigate = useCallback((path)=>{
+    window.location.hash = path;
+  },[]);
+
+  const addToCart = useCallback((book)=>{
+    setCart(p=>{const e=p.find(i=>i.id===book.id);return e?p.map(i=>i.id===book.id?{...i,qty:Math.min(i.qty+1,book.stock)}:i):[...p,{...book,qty:1}]});
+    showToast(`${book.title} added to cart!`,'success');
+  },[showToast]);
+
+  const removeFromCart = useCallback((id)=>setCart(p=>p.filter(i=>i.id!==id)),[]);
+  const updateQty = useCallback((id,delta)=>setCart(p=>p.map(i=>i.id===id?{...i,qty:Math.max(1,Math.min(i.qty+delta,i.stock))}:i)),[]);
+  const clearCart = useCallback(()=>setCart([]),[]);
+
+  const toggleWishlist = useCallback((book)=>{
+    setWishlist(p=>{const e=p.find(i=>i.id===book.id);if(e){showToast('Removed from wishlist','info');return p.filter(i=>i.id!==book.id)}showToast('Added to wishlist!','success');return[...p,book]});
+  },[showToast]);
+
+  const isWish = useCallback((id)=>wishlist.some(i=>i.id===id),[wishlist]);
+  const isCart = useCallback((id)=>cart.some(i=>i.id===id),[cart]);
+  const cartTotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const cartCount = cart.reduce((s,i)=>s+i.qty,0);
+  const wishCount = wishlist.length;
+
+  return h(AppCtx.Provider,{value:{cart,wishlist,dark,toast,searchQ,route,routeParams,setDark,setSearchQ,setRoute,setRouteParams,navigate,showToast,addToCart,removeFromCart,updateQty,clearCart,toggleWishlist,isWish,isCart,cartTotal,cartCount,wishCount,BOOKS}},children);
+}
+function useApp() { return useContext(AppCtx); }
+
+// ============ COMPONENTS ============
+function Toast() {
+  const {toast}=useApp();
+  if(!toast)return null;
+  const colors={success:'bg-green-500',error:'bg-red-500',info:'bg-blue-500'};
+  return h('div',{className:"fixed bottom-6 right-6 z-[100] animate-slide-up"},
+    h('div',{className:`flex items-center gap-3 px-5 py-3.5 rounded-2xl text-white shadow-2xl ${colors[toast.type]||colors.success}`},
+      toast.type==='success'?h('span',null,'✅'):toast.type==='error'?h('span',null,'❌'):h('span',null,'ℹ️'),
+      h('p',{className:"text-sm font-medium"},toast.msg)
+    )
+  );
+}
+
+function Navbar() {
+  const {cartCount,wishCount,dark,setDark,searchQ,setSearchQ,navigate,route}=useApp();
+  const [menuOpen,setMenuOpen]=useState(false);
+  const [searchShow,setSearchShow]=useState(false);
+  const links=[{n:'Home',p:'home'},{n:'Shop',p:'shop'},{n:'Sell Books',p:'sell'},{n:'Guidance',p:'guidance'},{n:'About',p:'about'},{n:'Contact',p:'contact'}];
+
+  const go=(p)=>{
+    navigate(p);
+    setMenuOpen(false);
+    setSearchShow(false);
+  };
+
+  const doSearch=(e)=>{
+    e.preventDefault();
+    if(searchQ.trim()){navigate('shop');setSearchShow(false)}
+  };
+
+  return h('nav',{className:"fixed top-0 left-0 right-0 z-50 glass border-b border-gray-200 dark:border-gray-700"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('div',{className:"flex items-center justify-between h-16"},
+        h('div',{className:"flex items-center gap-2 cursor-pointer",onClick:()=>go('home')},
+          h('span',{className:"text-2xl"},"📚"),
+          h('span',{className:"font-display text-xl font-bold gradient-text"},"Swapo Scholar")
+        ),
+        h('div',{className:"hidden lg:flex items-center gap-1"},
+          links.map(l=>
+            h('button',{key:l.p,onClick:()=>go(l.p),className:`px-4 py-2 rounded-lg text-sm font-medium transition-all ${route===l.p?'bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400':'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`},l.n)
+          )
+        ),
+        h('div',{className:"flex items-center gap-2"},
+          h('button',{onClick:()=>setSearchShow(!searchShow),className:"p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 lg:hidden"},h(IconSearch)),
+          h('form',{onSubmit:doSearch,className:"hidden lg:flex items-center"},
+            h('input',{type:"text",value:searchQ,onChange:e=>setSearchQ(e.target.value),placeholder:"Search books...",className:"w-48 xl:w-64 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"})
+          ),
+          h('button',{onClick:()=>setDark(!dark),className:"p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"},dark?h('span',{className:"text-yellow-400"},h(IconSun)):h('span',{className:"text-gray-600"},h(IconMoon))),
+          h('button',{onClick:()=>go('wishlist'),className:"relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"},
+            h('span',{className:"text-gray-600 dark:text-gray-300"},h(IconHeart)),
+            wishCount>0&&h('span',{className:"absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-bold"},wishCount)
+          ),
+          h('button',{onClick:()=>go('cart'),className:"relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"},
+            h('span',{className:"text-gray-600 dark:text-gray-300"},h(IconShoppingBag)),
+            cartCount>0&&h('span',{className:"absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary-500 text-white text-xs flex items-center justify-center font-bold"},cartCount)
+          ),
+          h('button',{onClick:()=>setMenuOpen(!menuOpen),className:"lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"},menuOpen?h(IconX):h(IconMenu))
+        )
+      )
+    ),
+    searchShow&&h('div',{className:"lg:hidden px-4 pb-3 animate-slide-down"},
+      h('form',{onSubmit:doSearch},
+        h('input',{type:"text",value:searchQ,onChange:e=>setSearchQ(e.target.value),placeholder:"Search books...",className:"w-full px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm",autoFocus:true})
+      )
+    ),
+    menuOpen&&h('div',{className:"lg:hidden border-t border-gray-200 dark:border-gray-700 animate-slide-down"},
+      h('div',{className:"px-4 py-3 space-y-1"},
+        links.map(l=>
+          h('button',{key:l.p,onClick:()=>go(l.p),className:`block w-full text-left px-4 py-2 rounded-lg text-sm font-medium transition-all ${route===l.p?'bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400':'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`},l.n))
+      )
+    )
+  );
+}
+
+function Footer() {
+  const {navigate}=useApp();
+  const links=[['Shop Books','shop'],['Sell Books','sell'],['Senior Guidance','guidance'],['About Us','about'],['Contact','contact']];
+  return h('footer',{className:"bg-gray-900 dark:bg-gray-950 text-gray-300"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24 py-12"},
+      h('div',{className:"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"},
+        h('div',null,
+          h('div',{className:"flex items-center gap-2 mb-4 cursor-pointer",onClick:()=>navigate('home')},h('span',{className:"text-2xl"},"📚"),h('span',{className:"font-display text-xl font-bold text-white"},"Swapo Scholar")),
+          h('p',{className:"text-sm text-gray-400 leading-relaxed"},"India's first student-to-student book marketplace.")
+        ),
+        h('div',null,
+          h('h3',{className:"font-display font-semibold text-white mb-4"},"Quick Links"),
+          links.map(([n,p])=>h('button',{key:p,onClick:()=>navigate(p),className:"block text-sm text-gray-400 hover:text-primary-400 transition-colors mb-2"},n))
+        ),
+        h('div',null,
+          h('h3',{className:"font-display font-semibold text-white mb-4"},"For Students"),
+          ['JEE Books','NEET Books','CBSE Books','NCERT Books','Study Tips'].map(n=>h('button',{key:n,onClick:()=>navigate('shop'),className:"block text-sm text-gray-400 hover:text-primary-400 transition-colors mb-2"},n))
+        ),
+        h('div',null,
+          h('h3',{className:"font-display font-semibold text-white mb-4"},"Connect With Us"),
+          h('div',{className:"space-y-2 text-sm text-gray-400"},h('p',null,"📧 hello@swaposcholar.in"),h('p',null,"📱 +91 98765 43210"),h('p',null,"📸 @swaposcholar"))
+        )
+      ),
+      h('div',{className:"mt-8 pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4"},
+        h('p',{className:"text-sm text-gray-500"},"© 2024 Swapo Scholar. Made with ❤️ for students."),
+        h('p',{className:"text-sm text-gray-500"},"🌱 Every book reused = one less tree cut down")
+      )
+    )
+  );
+}
+
+const COND_COLORS={Excellent:'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400',Good:'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-400',Fair:'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-400',Used:'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'};
+
+function BookCard({book}) {
+  const {addToCart,toggleWishlist,isWish,isCart,navigate}=useApp();
+  const disc=Math.round(((book.mrp-book.price)/book.mrp)*100);
+  return h('div',{className:"card group overflow-hidden animate-fade-in"},
+    h('div',{className:"block relative overflow-hidden aspect-[4/5] cursor-pointer",onClick:()=>navigate(`book/${book.id}`)},
+      h('img',{src:book.image,alt:book.title,className:"w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",loading:"lazy"}),
+      h('div',{className:"absolute top-3 left-3 flex flex-col gap-2"},
+        h('span',{className:`px-2.5 py-1 rounded-full text-xs font-semibold ${COND_COLORS[book.condition]||''}`},book.condition),
+        disc>15&&h('span',{className:"px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500 text-white"},`-${disc}%`)
+      ),
+      book.stock<=3&&h('div',{className:"absolute top-3 right-3"},h('span',{className:"px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white"},`Only ${book.stock} left`))
+    ),
+    h('div',{className:"p-6"},
+      h('div',{className:"flex items-start justify-between gap-3 mb-2"},
+        h('span',{className:"text-xs font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-2 py-0.5 rounded-full"},book.examType),
+        h('button',{onClick:e=>{e.stopPropagation();toggleWishlist(book)},className:`p-1.5 rounded-full transition-all ${isWish(book.id)?'text-red-500 bg-red-50 dark:bg-red-900/30':'text-gray-400 hover:text-red-400'}`},
+          h(IconHeart,{filled:isWish(book.id),className:isWish(book.id)?'fill-current':''})
+        )
+      ),
+      h('div',{className:"cursor-pointer",onClick:()=>navigate(`book/${book.id}`)},
+        h('h3',{className:"font-semibold text-sm leading-[1.3] tracking-tight mb-2 hover:text-primary-600 dark:hover:text-primary-400 line-clamp-2"},book.title)
+      ),
+      h('p',{className:"text-xs text-gray-500 dark:text-gray-400 mb-3 leading-relaxed"},book.author),
+      h('div',{className:"flex items-center gap-1 mb-3"},
+        h(IconStar,{filled:true}),h('span',{className:"text-xs font-medium"},book.sellerRating),h('span',{className:"text-xs text-gray-400"},`(${book.wishlistCount} saved)`)
+      ),
+      h('div',{className:"flex items-center gap-2 mb-4"},
+        h('span',{className:"text-lg font-bold text-gray-900 dark:text-white"},`₹${book.price}`),
+        h('span',{className:"text-sm text-gray-400 line-through"},`₹${book.mrp}`),
+        h('span',{className:"text-xs font-semibold text-green-600 dark:text-green-400"},`Save ₹${book.mrp-book.price}`)
+      ),
+      h('div',{className:"flex gap-2"},
+        isCart(book.id)?h('button',{onClick:()=>navigate('cart'),className:"flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-500 text-white text-sm font-semibold hover:bg-green-600 transition-all"},
+          h(IconCheck),' ','In Cart'
+        ):h('button',{onClick:()=>addToCart(book),disabled:book.stock===0,className:"flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-all active:scale-95 disabled:opacity-50"},
+          h(IconCart),' ','Add to Cart'
+        ),
+        h('button',{onClick:()=>navigate(`book/${book.id}`),className:"px-4 py-2.5 rounded-xl border-2 border-gray-200 dark:border-gray-600 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"},"View")
+      )
+    )
+  );
+}
+
+// ============ PAGES ============
+function HomePage() {
+  const {navigate}=useApp();
+  const trending=BOOKS.filter(b=>b.trending).slice(0,4);
+  const recent=BOOKS.filter(b=>b.recentlyAdded).slice(0,4);
+  const wishlisted=[...BOOKS].sort((a,b)=>b.wishlistCount-a.wishlistCount).slice(0,4);
+  const [hs,setHs]=useState('');
+
+  const doSearch=(e)=>{e.preventDefault();if(hs.trim())navigate('shop')};
+
+  return h('main',null,
+    // Hero
+    h('section',{className:"relative min-h-[90vh] flex items-center bg-gradient-to-br from-primary-50 via-purple-50 to-secondary-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 overflow-hidden"},
+      h('div',{className:"absolute inset-0 overflow-hidden pointer-events-none"},
+        h('div',{className:"absolute -top-40 -right-40 w-96 h-96 bg-primary-400/20 rounded-full blur-3xl"}),
+        h('div',{className:"absolute -bottom-40 -left-40 w-96 h-96 bg-secondary-400/20 rounded-full blur-3xl"})
+      ),
+      h('div',{className:"relative max-w-7xl mx-auto px-6 md:px-12 lg:px-24 py-20"},
+        h('div',{className:"grid lg:grid-cols-2 gap-12 items-center"},
+          h('div',{className:"text-center lg:text-left"},
+            h('div',{className:"inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm mb-6"},
+              h('span',{className:"w-2 h-2 rounded-full bg-green-500 animate-pulse-soft"}),
+              h('span',{className:"text-sm font-medium text-gray-600 dark:text-gray-300"},"Trusted by 10,000+ students")
+            ),
+            h('h1',{className:"text-5xl sm:text-6xl lg:text-7xl font-display font-bold tracking-tighter leading-[1.1] mb-8"},
+              "Don't Let Great Books ",
+              h('span',{className:"gradient-text"},"Gather Dust.")
+            ),
+            h('p',{className:"text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed"},
+              "Sell your old books. Help a junior. ",h('span',{className:"font-semibold text-primary-600 dark:text-primary-400"},"Save money.")," Learn together."
+            ),
+            h('form',{onSubmit:doSearch,className:"flex flex-col sm:flex-row gap-3 max-w-xl mx-auto lg:mx-0 mb-8"},
+              h('div',{className:"flex-1 relative"},
+                h('span',{className:"absolute left-4 top-1/2 -translate-y-1/2 text-xl"},"🔍"),
+                h('input',{type:"text",value:hs,onChange:e=>setHs(e.target.value),placeholder:"Search for books...",className:"w-full pl-12 pr-4 py-4 rounded-2xl bg-white dark:bg-gray-800 shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-lg border-2 border-transparent focus:border-primary-500"})
+              ),
+              h('button',{type:"submit",className:"btn-primary text-lg px-8 py-4 whitespace-nowrap"},"Find Books")
+            ),
+            h('div',{className:"flex flex-wrap gap-4 justify-center lg:justify-start"},
+              h('button',{onClick:()=>navigate('shop'),className:"btn-primary text-lg px-8 py-4"},"🛒 Browse Books"),
+              h('button',{onClick:()=>navigate('sell'),className:"btn-secondary text-lg px-8 py-4"},"📤 Sell Books")
+            ),
+            h('div',{className:"flex items-center gap-6 mt-8 justify-center lg:justify-start"},
+              h('div',{className:"flex -space-x-2"},[1,2,3,4].map(i=>h('div',{key:i,className:"w-8 h-8 rounded-full bg-gradient-to-br from-primary-400 to-secondary-400 border-2 border-white dark:border-gray-900"}))),
+              h('p',{className:"text-sm text-gray-500 dark:text-gray-400"},h('span',{className:"font-bold text-gray-800 dark:text-white"},"10K+")," students already trading")
+            )
+          ),
+          h('div',{className:"hidden lg:flex items-center justify-center"},
+            h('div',{className:"relative w-[350px] h-[350px]"},
+              h('div',{className:"absolute inset-0 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 rounded-full blur-3xl animate-float"}),
+              h('div',{className:"relative w-full h-full flex items-center justify-center"},
+                h('div',{className:"text-center"},
+                  h('div',{className:"text-8xl mb-4"},"📚"),
+                  h('div',{className:"bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6"},
+                    h('div',{className:"flex items-center gap-3 mb-3"},
+                      h('div',{className:"w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-white font-bold"},"₹"),
+                      h('div',null,h('p',{className:"text-sm font-semibold"},"Average Savings"),h('p',{className:"text-2xl font-bold gradient-text"},"₹350"))
+                    ),
+                    ['Fair prices for sellers','Discounted for buyers','No middleman'].map(t=>h('div',{key:t,className:"flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400"},h('span',null,"✅"),t))
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    ),
+    // Categories
+    h('section',{className:"py-16 md:py-24 flex flex-col gap-16"},
+      h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"text-center mb-14 flex flex-col gap-6"},h('h2',{className:"section-title tracking-tighter leading-[1.1]"},"Browse by Category"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Find exactly what you need for your exams")),
+        h('div',{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8"},
+          CATEGORIES.map(c=>h('button',{key:c.id,onClick:()=>{
+            let p='shop';const par=[];if(c.examType)par.push(`exam=${c.examType}`);if(c.class)par.push(`class=${c.class}`);if(c.subject)par.push(`subject=${c.subject}`);navigate(p+(par.length?'?'+par.join('&'):''));
+          },className:"card p-8 flex flex-col items-center text-center group hover:-translate-y-1 gap-3"},
+            h('div',{className:`w-16 h-16 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform`},c.icon),
+            h('h3',{className:"font-display font-semibold text-lg mb-1"},c.name),
+            h('p',{className:"text-sm text-gray-500 dark:text-gray-400 mb-2"},c.description),
+            h('span',{className:"text-xs font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-3 py-1 rounded-full"},`${c.count} books`)
+          ))
+        )
+      )
+    ),
+    // Trending
+    h('section',{className:"py-16 md:py-24 bg-gradient-to-br from-primary-50 via-purple-50 to-secondary-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900"},
+      h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"flex items-center justify-between mb-14"},
+          h('div',{className:"flex flex-col gap-6"},h('h2',{className:"section-title tracking-tighter leading-[1.1]"},"🔥 Trending Now"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Most popular books among students")),
+          h('button',{onClick:()=>navigate('shop'),className:"btn-secondary text-sm px-5 py-2.5 hidden sm:inline-flex"},"View All")
+        ),
+        h('div',{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"},trending.map(b=>h(BookCard,{key:b.id,book:b})))
+      )
+    ),
+    // Recently Added
+    h('section',{className:"py-16 md:py-24"},
+      h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"flex items-center justify-between mb-14"},
+          h('div',{className:"flex flex-col gap-6"},h('h2',{className:"section-title tracking-tighter leading-[1.1]"},"🆕 Recently Added"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Fresh listings from seniors")),
+          h('button',{onClick:()=>navigate('shop'),className:"btn-secondary text-sm px-5 py-2.5 hidden sm:inline-flex"},"View All")
+        ),
+        h('div',{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"},recent.map(b=>h(BookCard,{key:b.id,book:b})))
+      )
+    ),
+    // Most Wishlisted
+    h('section',{className:"py-16 md:py-24 bg-gradient-to-br from-primary-50 via-purple-50 to-secondary-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900"},
+      h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"flex items-center justify-between mb-14"},
+          h('div',{className:"flex flex-col gap-6"},h('h2',{className:"section-title tracking-tighter leading-[1.1]"},"⭐ Most Wishlisted"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Books everyone wants to grab")),
+          h('button',{onClick:()=>navigate('shop'),className:"btn-secondary text-sm px-5 py-2.5 hidden sm:inline-flex"},"View All")
+        ),
+        h('div',{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"},wishlisted.map(b=>h(BookCard,{key:b.id,book:b})))
+      )
+    ),
+    // Testimonials
+    h('section',{className:"py-16 md:py-24"},
+      h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"text-center mb-14 flex flex-col gap-6"},h('h2',{className:"section-title tracking-tighter leading-[1.1]"},"💬 What Students Say"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Join thousands of happy students")),
+        h('div',{className:"grid md:grid-cols-2 lg:grid-cols-3 gap-8"},
+          TESTIMONIALS.slice(0,6).map(t=>
+            h('div',{key:t.id,className:"card p-8"},
+              h('div',{className:"flex items-center gap-1 mb-4"},[1,2,3,4,5].map(i=>h(IconStar,{key:i,filled:i<=t.rating,className:i<=t.rating?'text-yellow-400':''}))),
+              h('p',{className:"text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4 italic"},`"${t.text}"`),
+              h('div',{className:"flex items-center gap-3"},
+                h('img',{src:t.avatar,alt:t.name,className:"w-10 h-10 rounded-full object-cover",loading:"lazy"}),
+                h('div',null,h('p',{className:"font-semibold text-sm"},t.name),h('p',{className:"text-xs text-gray-500"},t.role))
+              )
+            )
+          )
+        )
+      )
+    ),
+    // CTA
+    h('section',{className:"py-16 md:py-32 bg-gradient-to-br from-primary-50 via-purple-50 to-secondary-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900"},
+      h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"card p-8 md:p-12 relative overflow-hidden"},
+          h('div',{className:"grid md:grid-cols-2 gap-12 items-center"},
+            h('div',{className:"flex flex-col gap-6"},
+              h('h2',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Ready to Start?"),
+              h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed mb-2 text-lg"},"Whether you want to sell your old books or find great deals on study materials, Swapo Scholar is here for you."),
+              h('div',{className:"flex flex-wrap gap-4"},
+                h('button',{onClick:()=>navigate('shop'),className:"btn-primary text-lg px-8 py-4"},"🛒 Start Shopping"),
+                h('button',{onClick:()=>navigate('sell'),className:"btn-secondary text-lg px-8 py-4"},"📤 Sell Books")
+              )
+            ),
+            h('div',{className:"hidden md:flex items-center justify-center"},
+              h('div',{className:"text-center"},h('div',{className:"text-7xl mb-4"},"🎓"),h('p',{className:"text-lg font-semibold gradient-text"},"Learn Together, Grow Together"))
+            )
+          )
+        )
+      )
+    ),
+    // Newsletter
+    h('section',{className:"py-16 md:py-24"},h('div',{className:"max-w-3xl mx-auto px-6 md:px-12 text-center"},
+        h('div',{className:"card p-10 md:p-14 relative overflow-hidden flex flex-col gap-6"},
+          h('div',{className:"text-5xl"},"📬"),
+          h('h2',{className:"text-3xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Stay in the Loop"),
+          h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Get notified about new book listings, study tips, and exclusive deals."),
+        h('form',{onSubmit:e=>{e.preventDefault()},className:"flex flex-col sm:flex-row gap-3 max-w-md mx-auto"},
+          h('input',{type:"email",placeholder:"Enter your email",required:true,className:"input-field flex-1"}),
+          h('button',{type:"submit",className:"btn-primary whitespace-nowrap"},"Subscribe ✅")
+        )
+      )
+    ))
+  );
+}
+
+function ShopPage() {
+  const {navigate}=useApp();
+  const [sf,setSf]=useState({search:'',class:'',subject:'',examType:'',condition:'',priceRange:'',sort:''});
+  const [pg,setPg]=useState(1);
+  const [showF,setShowF]=useState(false);
+  const ITEMS=8;
+
+  const filtered=useMemo(()=>{
+    let r=[...BOOKS];
+    if(sf.search){const q=sf.search.toLowerCase();r=r.filter(b=>b.title.toLowerCase().includes(q)||b.author.toLowerCase().includes(q))}
+    if(sf.class)r=r.filter(b=>b.class===sf.class);
+    if(sf.subject)r=r.filter(b=>b.subject===sf.subject);
+    if(sf.examType)r=r.filter(b=>b.examType===sf.examType);
+    if(sf.condition)r=r.filter(b=>b.condition===sf.condition);
+    if(sf.priceRange){const[mn,mx]=sf.priceRange.split('-').map(Number);r=r.filter(b=>b.price>=mn&&(!mx||b.price<=mx))}
+    if(sf.sort==='price-low')r.sort((a,b)=>a.price-b.price);
+    if(sf.sort==='price-high')r.sort((a,b)=>b.price-a.price);
+    if(sf.sort==='newest')r.sort((a,b)=>new Date(b.listedDate)-new Date(a.listedDate));
+    if(sf.sort==='trending')r.sort((a,b)=>(b.trending?1:0)-(a.trending?1:0));
+    if(sf.sort==='wishlist')r.sort((a,b)=>b.wishlistCount-a.wishlistCount);
+    return r;
+  },[sf]);
+
+  const tp=Math.ceil(filtered.length/ITEMS);
+  const pb=filtered.slice((pg-1)*ITEMS,pg*ITEMS);
+
+  const uf=(k,v)=>setSf(p=>({...p,[k]:v}));
+  const cf=()=>setSf({search:'',class:'',subject:'',examType:'',condition:'',priceRange:'',sort:''});
+
+  return h('main',{className:"pt-24 pb-16"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+        h('div',{className:"flex items-center justify-between mb-12"},
+          h('div',{className:"flex flex-col gap-3"},h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Shop Books"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},`${filtered.length} books found`)),
+        h('div',{className:"flex items-center gap-3"},
+          h('button',{onClick:()=>setShowF(!showF),className:"btn-secondary text-sm px-4 py-2.5 lg:hidden"},showF?'Hide Filters 🔽':'Show Filters 🔽'),
+          h('select',{value:sf.sort,onChange:e=>uf('sort',e.target.value),className:"input-field text-sm py-2.5 w-40"},
+            h('option',{value:""},"Sort: Default"),h('option',{value:"price-low"},"Price: Low to High"),h('option',{value:"price-high"},"Price: High to Low"),h('option',{value:"newest"},"Newest First"),h('option',{value:"trending"},"Trending"),h('option',{value:"wishlist"},"Most Wishlisted")
+          )
+        )
+      ),
+      h('div',{className:"flex gap-10"},
+        h('aside',{className:`${showF?'block':'hidden'} lg:block w-full lg:w-64 shrink-0`},
+          h('div',{className:"card p-8 space-y-8 sticky top-24"},
+            h('div',null,h('h3',{className:"font-semibold mb-3"},"Search"),h('input',{type:"text",value:sf.search,onChange:e=>{uf('search',e.target.value);setPg(1)},placeholder:"Search books...",className:"input-field text-sm"})),
+            h('div',null,h('h3',{className:"font-semibold mb-3"},"Exam Type"),EXAMS.map(t=>h('label',{key:t,className:"flex items-center gap-2 cursor-pointer mb-2"},
+              h('input',{type:"radio",name:"exam",checked:sf.examType===t,onChange:()=>uf('examType',sf.examType===t?'':t),className:"accent-primary-500"}),h('span',{className:"text-sm"},t)))),
+            h('div',null,h('h3',{className:"font-semibold mb-3"},"Class"),CLASSES.map(c=>h('label',{key:c,className:"flex items-center gap-2 cursor-pointer mb-2"},
+              h('input',{type:"radio",name:"cl",checked:sf.class===c,onChange:()=>uf('class',sf.class===c?'':c),className:"accent-primary-500"}),h('span',{className:"text-sm"},`Class ${c}`)))),
+            h('div',null,h('h3',{className:"font-semibold mb-3"},"Subject"),SUBJECTS.map(s=>h('label',{key:s,className:"flex items-center gap-2 cursor-pointer mb-2"},
+              h('input',{type:"radio",name:"subj",checked:sf.subject===s,onChange:()=>uf('subject',sf.subject===s?'':s),className:"accent-primary-500"}),h('span',{className:"text-sm"},s)))),
+            h('div',null,h('h3',{className:"font-semibold mb-3"},"Condition"),CONDITIONS.map(c=>h('label',{key:c,className:"flex items-center gap-2 cursor-pointer mb-2"},
+              h('input',{type:"radio",name:"cond",checked:sf.condition===c,onChange:()=>uf('condition',sf.condition===c?'':c),className:"accent-primary-500"}),h('span',{className:"text-sm"},c)))),
+            h('div',null,h('h3',{className:"font-semibold mb-3"},"Price"),[
+              {l:"Under ₹200",v:"0-200"},{l:"₹200-₹500",v:"200-500"},{l:"₹500-₹1000",v:"500-1000"},{l:"Above ₹1000",v:"1000-9999"}
+            ].map(r=>h('label',{key:r.v,className:"flex items-center gap-2 cursor-pointer mb-2"},
+              h('input',{type:"radio",name:"pr",checked:sf.priceRange===r.v,onChange:()=>uf('priceRange',sf.priceRange===r.v?'':r.v),className:"accent-primary-500"}),h('span',{className:"text-sm"},r.l)))),
+            Object.values(sf).some(v=>v!=='')&&h('button',{onClick:cf,className:"w-full btn-secondary text-sm py-2.5"},"Clear All Filters")
+          )
+        ),
+        h('div',{className:"flex-1 min-w-0"},
+          pb.length>0?h('div',null,
+            h('div',{className:"grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8"},pb.map(b=>h(BookCard,{key:b.id,book:b}))),
+            tp>1&&h('div',{className:"flex items-center justify-center gap-2 mt-10"},
+              h('button',{onClick:()=>setPg(p=>Math.max(1,p-1)),disabled:pg===1,className:"btn-secondary text-sm px-4 py-2 disabled:opacity-50"},"← Prev"),
+              [...Array(tp)].map((_,i)=>h('button',{key:i,onClick:()=>setPg(i+1),className:`w-10 h-10 rounded-xl text-sm font-semibold transition-all ${pg===i+1?'bg-primary-500 text-white':'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700'}`},i+1)),
+              h('button',{onClick:()=>setPg(p=>Math.min(tp,p+1)),disabled:pg===tp,className:"btn-secondary text-sm px-4 py-2 disabled:opacity-50"},"Next →")
+            )
+          ):h('div',{className:"text-center py-20"},
+            h('div',{className:"text-6xl mb-4"},"🔍"),
+            h('h3',{className:"text-2xl font-display font-bold mb-2"},"No Books Found"),
+            h('p',{className:"text-gray-500 dark:text-gray-400 mb-6"},"Try adjusting your filters"),
+            h('button',{onClick:cf,className:"btn-primary"},"Clear Filters")
+          )
+        )
+      )
+    )
+  );
+}
+
+function BookDetailPage() {
+  const {navigate,addToCart,toggleWishlist,isWish,isCart}=useApp();
+  const hashBookId=()=>{const m=window.location.hash.match(/book\/(\d+)/);return m?parseInt(m[1]):0};
+  const [bid,setBid]=useState(hashBookId);
+  useEffect(()=>{
+    const handler=()=>setBid(hashBookId());
+    window.addEventListener('hashchange',handler);
+    return ()=>window.removeEventListener('hashchange',handler);
+  },[]);
+
+  const book=BOOKS.find(b=>b.id===bid);
+  if(!book)return h('main',{className:"pt-24 pb-16 text-center py-20"},
+    h('div',{className:"text-6xl mb-4"},"😕"),
+    h('h1',{className:"text-3xl font-display font-bold mb-4"},"Book Not Found"),
+    h('button',{onClick:()=>navigate('shop'),className:"btn-primary"},"Browse Books")
+  );
+
+  const disc=Math.round(((book.mrp-book.price)/book.mrp)*100);
+  const related=BOOKS.filter(b=>b.id!==book.id&&(b.subject===book.subject||b.examType===book.examType)).slice(0,4);
+
+  return h('main',{className:"pt-24 pb-16"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('nav',{className:"flex items-center gap-2 text-sm text-gray-500 mb-8"},
+        h('button',{onClick:()=>navigate('home'),className:"hover:text-primary-500"},"Home"),
+        h('span',null,"/"),
+        h('button',{onClick:()=>navigate('shop'),className:"hover:text-primary-500"},"Shop"),
+        h('span',null,"/"),
+        h('span',{className:"text-gray-800 dark:text-gray-200 font-medium truncate"},book.title)
+      ),
+      h('div',{className:"grid lg:grid-cols-2 gap-12 mb-16"},
+        h('div',{className:"relative"},
+          h('div',{className:"aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl"},h('img',{src:book.image,alt:book.title,className:"w-full h-full object-cover"})),
+          h('button',{onClick:()=>toggleWishlist(book),className:`absolute top-4 right-4 p-3 rounded-2xl bg-white dark:bg-gray-800 shadow-lg transition-all ${isWish(book.id)?'text-red-500 scale-110':'text-gray-400 hover:text-red-400'}`},
+            h(IconHeart,{filled:isWish(book.id),className:isWish(book.id)?'fill-current':''})
+          )
+        ),
+        h('div',null,
+          h('div',{className:"flex flex-wrap items-center gap-2 mb-4"},
+            h('span',{className:"px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400"},book.examType),
+            h('span',{className:"px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"},`Class ${book.class}`),
+            h('span',{className:"px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300"},book.subject)
+          ),
+          h('h1',{className:"text-3xl md:text-4xl font-display font-bold tracking-tighter leading-[1.1] mb-4"},book.title),
+          h('p',{className:"text-lg text-gray-500 dark:text-gray-400 mb-6 leading-relaxed"},`by ${book.author}`),
+          h('div',{className:"flex items-center gap-4 mb-6"},
+            h('div',{className:"flex items-center gap-1"},h(IconStar,{filled:true}),h('span',{className:"font-semibold"},book.sellerRating),h('span',{className:"text-gray-400 text-sm"},`(${book.wishlistCount} ratings)`)),
+            h('span',{className:`px-4 py-1.5 rounded-full text-sm font-semibold border-2 ${COND_COLORS[book.condition]||''}`},book.condition)
+          ),
+          h('div',{className:"flex items-baseline gap-3 mb-2"},
+            h('span',{className:"text-4xl font-bold text-gray-900 dark:text-white"},`₹${book.price}`),
+            h('span',{className:"text-xl text-gray-400 line-through"},`₹${book.mrp}`),
+            h('span',{className:"px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-400 text-sm font-semibold"},`Save ₹${book.mrp-book.price} (${disc}% off)`)
+          ),
+          h('div',{className:"flex items-center gap-2 mb-6"},
+            h('span',{className:`w-3 h-3 rounded-full ${book.stock>0?'bg-green-500':'bg-red-500'} animate-pulse-soft`}),
+            h('span',{className:"text-sm font-medium"},book.stock>0?`${book.stock} copies in stock`:'Out of stock')
+          ),
+          h('div',{className:"flex flex-col sm:flex-row gap-3 mb-8"},
+            isCart(book.id)?h('button',{onClick:()=>navigate('cart'),className:"flex-1 btn-primary text-lg py-4 bg-green-500 hover:bg-green-600"},h(IconCheck),' ','Go to Cart')
+            :h('button',{onClick:()=>addToCart(book),disabled:book.stock===0,className:"flex-1 btn-primary text-lg py-4"},h(IconCart),' ','Add to Cart'),
+            h('button',{onClick:()=>toggleWishlist(book),className:`btn-secondary text-lg py-4 ${isWish(book.id)?'text-red-500 border-red-500':''}`},
+              h(IconHeart,{filled:isWish(book.id)}),' ',isWish(book.id)?'Saved':'Wishlist')
+          ),
+          h('div',{className:"card p-8 space-y-5"},
+            h('h3',{className:"font-semibold text-lg tracking-tighter leading-[1.1]"},"Seller Information"),
+            h('div',{className:"flex items-center gap-3 pb-4 border-b border-gray-200 dark:border-gray-700"},
+              h('div',{className:"w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold text-lg"},book.sellerName.charAt(0)),
+              h('div',null,h('p',{className:"font-semibold"},book.sellerName),h('p',{className:"text-sm text-gray-500"},book.sellerCollege)),
+              h('div',{className:"ml-auto flex items-center gap-1"},h(IconStar,{filled:true}),h('span',{className:"font-semibold text-sm"},book.sellerRating))
+            ),
+            h('div',{className:"flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400 mb-2"},h(IconShield),' ','Verified seller'),
+            h('div',{className:"flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400"},h(IconClock),' ',`Listed on ${new Date(book.listedDate).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}`)
+          )
+        )
+      ),
+      h('div',{className:"grid lg:grid-cols-3 gap-10 mb-16"},
+        h('div',{className:"lg:col-span-2"},
+          h('div',{className:"card p-8"},h('h2',{className:"text-xl font-display font-bold tracking-tighter leading-[1.1] mb-4"},"About the Book"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},book.description)),
+          book.seniorNotes&&h('div',{className:"card p-8 mt-8 border-l-4 border-primary-500"},
+            h('div',{className:"flex items-center gap-2 mb-3"},h(IconBookOpen),h('h2',{className:"text-xl font-display font-bold tracking-tighter"},"Senior's Notes")),
+            h('p',{className:"text-gray-600 dark:text-gray-400 italic leading-relaxed"},`"${book.seniorNotes}"`),
+            h('p',{className:"text-sm text-gray-500 mt-4"},`— ${book.sellerName}`)
+          )
+        ),
+        h('div',{className:"card p-8"},
+          h('h2',{className:"text-xl font-display font-bold tracking-tighter leading-[1.1] mb-6"},"Book Details"),
+          ...[['Title',book.title],['Author',book.author],['Subject',book.subject],['Exam Type',book.examType],['Class',`Class ${book.class}`],['Condition',book.condition],['MRP',`₹${book.mrp}`],['Price',`₹${book.price}`],['Savings',`₹${book.mrp-book.price} (${disc}% off)`],['Stock',`${book.stock} copies`]].map(([l,v])=>h('div',{key:l,className:"flex justify-between text-sm py-2 border-b border-gray-100 dark:border-gray-700 last:border-0"},h('span',{className:"text-gray-500"},l),h('span',{className:"font-medium"},v)))
+        )
+      ),
+      related.length>0&&h('section',null,
+        h('h2',{className:"text-2xl font-display font-bold gradient-text mb-8 tracking-tighter leading-[1.1]"},"Related Books"),
+        h('div',{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"},related.map(b=>h(BookCard,{key:b.id,book:b})))
+      )
+    )
+  );
+}
+
+function SellPage() {
+  const [f,setF]=useState({title:'',author:'',mrp:'',price:'',condition:'',description:'',class:'',subject:'',examType:'',sellerName:'',sellerCollege:'',sellerPhone:'',sellerEmail:''});
+  const [err,setErr]=useState({});
+  const [sub,setSub]=useState(false);
+  const {showToast}=useApp();
+
+  const hc=(e)=>{const{name,value}=e.target;setF(p=>({...p,[name]:value}));if(err[name])setErr(p=>({...p,[name]:''}))};
+
+  const validate=()=>{const e={};if(!f.title.trim())e.title='Required';if(!f.author.trim())e.author='Required';if(!f.mrp||Number(f.mrp)<=0)e.mrp='Invalid MRP';if(!f.price||Number(f.price)<=0)e.price='Invalid Price';if(Number(f.price)>=Number(f.mrp))e.price='Must be < MRP';if(!f.condition)e.condition='Required';if(!f.description.trim())e.description='Required';if(!f.class)e.class='Required';if(!f.subject)e.subject='Required';if(!f.examType)e.examType='Required';if(!f.sellerName.trim())e.sellerName='Required';return e};
+
+  const submit=(e)=>{e.preventDefault();const v=validate();setErr(v);if(Object.keys(v).length===0){setSub(true);showToast('Book listing submitted successfully!');setF({title:'',author:'',mrp:'',price:'',condition:'',description:'',class:'',subject:'',examType:'',sellerName:'',sellerCollege:'',sellerPhone:'',sellerEmail:''})}}
+
+  if(sub)return h('main',{className:"pt-24 pb-16"},
+    h('div',{className:"max-w-3xl mx-auto px-4 text-center"},
+      h('div',{className:"card p-12 animate-bounce-in"},h('div',{className:"text-6xl mb-6"},"🎉"),h('h2',{className:"text-2xl font-display font-bold gradient-text mb-3"},"Listing Submitted!"),h('p',{className:"text-gray-600 dark:text-gray-400 mb-6"},"We'll review and publish it shortly."),h('button',{onClick:()=>setSub(false),className:"btn-primary"},"List Another"))
+    )
+  );
+
+  const iF=(label,name,placeholder,type='text')=>h('div',null,
+    h('label',{className:"block font-semibold mb-2"},label),h('input',{type,name,value:f[name],onChange:hc,placeholder,className:`input-field ${err[name]?'border-red-500':''}`}),err[name]&&h('p',{className:"text-red-500 text-sm mt-1"},err[name])
+  );
+  const iS=(label,name,opts)=>h('div',null,
+    h('label',{className:"block font-semibold mb-2"},label),h('select',{name,value:f[name],onChange:hc,className:`input-field ${err[name]?'border-red-500':''}`},h('option',{value:''},`Select ${label}`),opts.map(o=>h('option',{key:o,value:o},o))),err[name]&&h('p',{className:"text-red-500 text-sm mt-1"},err[name])
+  );
+
+  return h('main',{className:"pt-24 pb-16 md:pb-24"},
+    h('div',{className:"max-w-3xl mx-auto px-6 md:px-12"},
+      h('div',{className:"text-center mb-14 flex flex-col gap-6"},h('div',{className:"text-5xl"},"📤"),h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Sell Your Books"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed text-lg"},"Turn your old books into money and help a junior succeed!")),
+      h('form',{onSubmit:submit,className:"card p-8 md:p-10 space-y-8"},
+        h('div',{className:"grid md:grid-cols-2 gap-6"},iF("Book Title *","title","e.g. HC Verma Physics Vol 1"),iF("Author *","author","e.g. HC Verma")),
+        h('div',{className:"grid md:grid-cols-2 gap-6"},iF("Original MRP (₹) *","mrp","e.g. 795","number"),iF("Your Price (₹) *","price","e.g. 499","number")),
+        h('div',{className:"grid md:grid-cols-3 gap-6"},iS("Condition *","condition",CONDITIONS),iS("Class *","class",CLASSES),iS("Subject *","subject",SUBJECTS)),
+        h('div',null,h('label',{className:"block font-semibold mb-2"},"Exam Type *"),
+          h('div',{className:"flex gap-3"},EXAMS.map(t=>h('label',{key:t,className:`flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 cursor-pointer transition-all ${f.examType===t?'border-primary-500 bg-primary-50 dark:bg-primary-900/30 text-primary-600':'border-gray-200 dark:border-gray-600'}`},h('input',{type:"radio",name:"examType",value:t,checked:f.examType===t,onChange:hc,className:"hidden"}),t))),
+          err.examType&&h('p',{className:"text-red-500 text-sm mt-1"},err.examType)
+        ),
+        h('div',null,h('label',{className:"block font-semibold mb-2"},"Description *"),h('textarea',{name:"description",value:f.description,onChange:hc,rows:4,placeholder:"Describe the book condition...",className:`input-field resize-none ${err.description?'border-red-500':''}`}),err.description&&h('p',{className:"text-red-500 text-sm mt-1"},err.description)),
+        h('div',{className:"border-t border-gray-200 dark:border-gray-700 pt-6"},
+          h('h3',{className:"font-semibold text-lg mb-4"},"Your Details"),
+          h('div',{className:"grid md:grid-cols-2 gap-4"},iF("Your Name *","sellerName","Full name"),iF("College/School","sellerCollege","e.g. IIT Delhi")),
+          h('div',{className:"grid md:grid-cols-2 gap-4 mt-4"},iF("Phone","sellerPhone","10-digit number","tel"),iF("Email","sellerEmail","your@email.com","email"))
+        ),
+        h('button',{type:"submit",className:"w-full btn-primary text-lg py-4"},"📤 Submit Listing"),
+        h('p',{className:"text-center text-sm text-gray-500"},"By submitting, you agree to our Terms of Service.")
+      )
+    )
+  );
+}
+
+function GuidancePage() {
+  const [cat,setCat]=useState('all');
+  const [exp,setExp]=useState(null);
+  const filtered=cat==='all'?SENIOR_STORIES:SENIOR_STORIES.filter(s=>s.category===cat);
+  const cats=[{id:'all',label:'All Stories'},{id:'jee',label:'JEE'},{id:'neet',label:'NEET'},{id:'cbse-12',label:'Class 12'},{id:'cbse-10',label:'Class 10'}];
+  const {navigate}=useApp();
+
+  return h('main',{className:"pt-24 pb-16 md:pb-24"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('div',{className:"text-center mb-14 flex flex-col gap-6"},h('div',{className:"text-5xl"},"🎓"),h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Senior Guidance"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed text-lg"},"Learn from those who already walked the path.")),
+      h('div',{className:"flex flex-wrap justify-center gap-4 mb-16"},cats.map(c=>h('button',{key:c.id,onClick:()=>{setCat(c.id);setExp(null)},className:`px-6 py-3 rounded-xl text-sm font-semibold transition-all ${cat===c.id?'bg-primary-500 text-white shadow-lg':'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'}`},c.label))),
+      h('div',{className:"space-y-8 mb-16"},filtered.map(s=>h('div',{key:s.id,className:"card overflow-hidden"},
+        h('div',{className:"p-8 md:p-10"},
+          h('div',{className:"flex items-start gap-6 mb-6"},
+            h('img',{src:s.avatar,alt:s.name,className:"w-20 h-20 rounded-2xl object-cover",loading:"lazy"}),
+            h('div',{className:"flex-1 flex flex-col gap-2"},h('h3',{className:"text-xl font-display font-bold tracking-tighter leading-[1.1]"},s.name),h('p',{className:"text-primary-600 dark:text-primary-400 font-medium text-sm"},s.title)),
+            h('button',{onClick:()=>setExp(exp===s.id?null:s.id),className:"btn-secondary text-sm px-6 py-3 whitespace-nowrap"},exp===s.id?'Show Less':'Read More')
+          ),
+          h('div',{className:"bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-gray-700 dark:to-gray-700 rounded-2xl p-6 md:p-8 mb-6"},h('p',{className:"text-lg font-display font-semibold italic gradient-text leading-relaxed"},`"${s.quote}"`)),
+          exp===s.id&&h('div',{className:"animate-slide-up space-y-8"},
+            h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},s.story),
+            h('div',null,h('h4',{className:"font-semibold mb-4"},"📌 Key Tips"),h('ul',{className:"space-y-3"},s.tips.map((t,i)=>h('li',{key:i,className:"flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed"},h('span',{className:"text-primary-500 mt-0.5"},"✦"),t)))),
+            s.bookIds&&h('div',null,h('h4',{className:"font-semibold mb-4"},"📚 Recommended Books"),h('div',{className:"grid grid-cols-2 md:grid-cols-4 gap-8"},s.bookIds.map(id=>{const b=BOOKS.find(x=>x.id===id);return b?h(BookCard,{key:b.id,book:b}):null})))
+          )
+        )
+      ))),
+      h('div',{className:"bg-gradient-to-br from-primary-50 via-purple-50 to-secondary-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900 rounded-3xl p-10 md:p-14 mb-16"},
+        h('div',{className:"text-center mb-10 flex flex-col gap-6"},h('h2',{className:"text-3xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"📚 Study Resources"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Free resources shared by seniors")),
+        h('div',{className:"grid md:grid-cols-2 lg:grid-cols-3 gap-6"},STUDY_RESOURCES.map(r=>h('div',{key:r.id,className:"card p-6 flex items-center gap-5 hover:-translate-y-1 transition-transform"},
+          h('div',{className:"w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold text-sm"},"PDF"),
+          h('div',{className:"flex-1 min-w-0 flex flex-col gap-1"},h('h4',{className:"font-semibold text-sm truncate tracking-tight"},r.title),h('p',{className:"text-xs text-gray-500 leading-relaxed"},`${r.category} • ${r.downloads.toLocaleString()} downloads`)),
+          h('button',{className:"btn-primary text-xs px-5 py-3 whitespace-nowrap"},"Download")
+        )))
+      ),
+      h('div',{className:"text-center py-8 flex flex-col gap-6"},h('div',{className:"text-4xl"},"💪"),h('h2',{className:"text-3xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"You've Got This! 🌟"),h('p',{className:"text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed"},"Every senior was once a junior. Believe in yourself, stay consistent."),h('div',{className:"flex justify-center gap-4"},h('button',{onClick:()=>navigate('shop'),className:"btn-primary"},"Find Your Books"),h('button',{onClick:()=>navigate('sell'),className:"btn-secondary"},"Sell Your Books")))
+    )
+  );
+}
+
+function AboutPage() {
+  const {navigate}=useApp();
+  return h('main',{className:"pt-24 pb-16 md:pb-24"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('div',{className:"text-center mb-16 flex flex-col gap-6"},h('div',{className:"text-5xl"},"📖"),h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"About Swapo Scholar"),h('p',{className:"text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed"},"India's first student-to-student book marketplace, built by students, for students.")),
+      h('section',{className:"grid md:grid-cols-2 gap-12 items-center mb-24 py-8"},
+        h('div',{className:"flex flex-col gap-6"},h('h2',{className:"text-2xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Our Mission"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Swapo Scholar was created to solve a simple problem — every year, students spend thousands of rupees on new textbooks they use for just one year, while seniors' books gather dust on shelves."),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"We connect seniors who have completed their exams with juniors who need affordable books. No middlemen, no exploitation.")),
+        h('div',{className:"card p-10 text-center"},h('div',{className:"text-7xl mb-4"},"🎯"),h('h3',{className:"text-2xl font-display font-bold gradient-text tracking-tighter leading-[1.1] mb-4"},"The Problem"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},"Traditional bookstores buy second-hand books for ₹50-100 and sell them for ₹300-500. Students lose money on both ends."))
+      ),
+      h('section',{className:"grid grid-cols-2 md:grid-cols-4 gap-8 mb-24"},
+        [['❤️','10,000+','Students Helped'],['📚','25,000+','Books Traded'],['💰','₹85L+','Money Saved'],['🌱','500+','Trees Saved']].map(([ic,val,lab])=>h('div',{key:lab,className:"card p-8 text-center flex flex-col gap-5"},h('div',{className:"text-3xl"},ic),h('p',{className:"text-2xl md:text-3xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},val),h('p',{className:"text-sm text-gray-500 leading-relaxed"},lab)))
+      ),
+      h('section',{className:"mb-24"},h('h2',{className:"text-2xl md:text-3xl font-display font-bold gradient-text text-center mb-14 tracking-tighter leading-[1.1]"},"Why Swapo Scholar?"),h('div',{className:"grid md:grid-cols-2 lg:grid-cols-3 gap-8"},
+        [['💰','Fair Prices for Seniors','Get better prices than traditional bookstores. Seniors set their own fair prices.'],
+         ['📚','Affordable Books','Buy quality books at 40-60% below MRP. Save thousands on education.'],
+         ['🎯','Valuable Guidance','Every book comes with tips from seniors who have cleared your target exams.'],
+         ['🌱','Environmental Impact','Every reused book means one less tree cut down.'],
+         ['🤝','Community Building','Connect with seniors and juniors beyond just buying and selling.'],
+         ['🛡️','No Middleman','Direct student-to-student transaction. No commission, no hidden fees.']
+        ].map(([ic,title,desc])=>h('div',{key:title,className:"card p-8 hover:-translate-y-1 transition-transform flex flex-col gap-5"},h('div',{className:"text-3xl"},ic),h('h3',{className:"font-display font-semibold text-lg tracking-tighter leading-[1.1]"},title),h('p',{className:"text-sm text-gray-600 dark:text-gray-400 leading-relaxed"},desc))))
+      ),
+      h('section',{className:"bg-gradient-to-br from-primary-50 via-purple-50 to-secondary-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900 rounded-3xl p-10 md:p-14 text-center mb-8 flex flex-col gap-6"},
+        h('div',{className:"text-5xl"},"🌱"),h('h2',{className:"text-2xl md:text-3xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Environmental Impact"),h('p',{className:"text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"},"Did you know it takes one full-grown tree to produce just 40 textbooks? By reusing books, we are saving trees and building a sustainable future."),h('div',{className:"flex justify-center gap-4"},h('button',{onClick:()=>navigate('shop'),className:"btn-primary"},"Start Trading"),h('button',{onClick:()=>navigate('sell'),className:"btn-secondary"},"Sell Your Books"))
+      )
+    )
+  );
+}
+
+function CartPage() {
+  const {cart,removeFromCart,updateQty,cartTotal,cartCount,clearCart,navigate}=useApp();
+  const del=cartTotal>0?(cartTotal>=500?0:49):0;
+  const total=cartTotal+del;
+
+  if(cart.length===0)return h('main',{className:"pt-24 pb-16 min-h-screen"},
+    h('div',{className:"max-w-3xl mx-auto px-4 text-center py-20"},h(IconShoppingBag,{className:"!w-20 !h-20 text-gray-300 dark:text-gray-600 mx-auto mb-6"}),h('h1',{className:"text-3xl font-display font-bold mb-3"},"Your Cart is Empty"),h('p',{className:"text-gray-500 mb-6"},"Looks like you haven't added any books yet."),h('button',{onClick:()=>navigate('shop'),className:"btn-primary text-lg px-8 py-4"},"Browse Books"))
+  );
+
+  return h('main',{className:"pt-24 pb-16 min-h-screen"},
+    h('div',{className:"max-w-6xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('div',{className:"flex items-center justify-between mb-12"},
+        h('div',{className:"flex flex-col gap-3"},h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Your Cart"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},`${cartCount} items`)),
+        h('button',{onClick:clearCart,className:"btn-secondary text-sm px-4 py-2.5 text-red-500 border-red-500 hover:bg-red-50 dark:hover:bg-red-900/20"},h(IconTrash),' ','Clear All')
+      ),
+      h('div',{className:"grid lg:grid-cols-3 gap-10"},
+        h('div',{className:"lg:col-span-2 space-y-6"},cart.map(item=>h('div',{key:item.id,className:"card p-6 flex gap-5 animate-fade-in"},
+          h('div',{className:"w-20 h-24 md:w-24 md:h-32 rounded-xl overflow-hidden shrink-0 cursor-pointer",onClick:()=>navigate(`book/${item.id}`)},h('img',{src:item.image,alt:item.title,className:"w-full h-full object-cover",loading:"lazy"})),
+          h('div',{className:"flex-1 min-w-0"},
+            h('div',{className:"flex items-start justify-between gap-2"},
+              h('div',null,h('div',{className:"font-semibold text-sm md:text-base cursor-pointer hover:text-primary-600",onClick:()=>navigate(`book/${item.id}`)},item.title),h('p',{className:"text-xs text-gray-500 mt-0.5"},item.author)),
+              h('button',{onClick:()=>removeFromCart(item.id),className:"p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-400 hover:text-red-500"},h(IconTrash))
+            ),
+            h('div',{className:"flex items-end justify-between mt-3"},
+              h('div',{className:"flex items-center gap-2"},
+                h('button',{onClick:()=>updateQty(item.id,-1),disabled:item.qty<=1,className:"w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-200 disabled:opacity-50"},h(IconMinus)),
+                h('span',{className:"w-8 text-center font-semibold"},item.qty),
+                h('button',{onClick:()=>updateQty(item.id,1),disabled:item.qty>=item.stock,className:"w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-200 disabled:opacity-50"},h(IconPlus))
+              ),
+              h('div',{className:"text-right"},h('p',{className:"font-bold text-lg"},`₹${item.price*item.qty}`))
+            )
+          )
+        ))),
+        h('div',null,h('div',{className:"card p-8 sticky top-24"},
+          h('h2',{className:"font-display font-bold text-xl tracking-tighter leading-[1.1] mb-6"},"Order Summary"),
+          h('div',{className:"space-y-4 mb-6"},
+            h('div',{className:"flex justify-between text-sm"},h('span',{className:"text-gray-500"},"Subtotal"),h('span',{className:"font-medium"},`₹${cartTotal}`)),
+            h('div',{className:"flex justify-between text-sm"},h('span',{className:"text-gray-500"},"Delivery"),h('span',{className:`font-medium ${del===0?'text-green-600':''}`},del===0?'FREE':`₹${del}`)),
+            h('div',{className:"border-t border-gray-200 dark:border-gray-700 pt-4"},h('div',{className:"flex justify-between"},h('span',{className:"font-bold"},"Total"),h('span',{className:"font-bold text-2xl gradient-text tracking-tighter"},`₹${total}`)))
+          ),
+          h('button',{className:"w-full btn-primary text-lg py-4 mb-3"},"Proceed to Checkout"),
+          h('button',{onClick:()=>navigate('shop'),className:"block text-center text-sm text-primary-600 dark:text-primary-400 hover:underline w-full"},h(IconArrowLeft),' Continue Shopping')
+        ))
+      )
+    )
+  );
+}
+
+function WishlistPage() {
+  const {wishlist,toggleWishlist,addToCart,isCart,navigate}=useApp();
+  if(wishlist.length===0)return h('main',{className:"pt-24 pb-16 min-h-screen"},
+    h('div',{className:"max-w-3xl mx-auto px-4 text-center py-20"},h(IconHeart,{className:"!w-20 !h-20 text-gray-300 dark:text-gray-600 mx-auto mb-6"}),h('h1',{className:"text-3xl font-display font-bold mb-3"},"Your Wishlist is Empty"),h('p',{className:"text-gray-500 mb-6"},"Save books you love before they sell out!"),h('button',{onClick:()=>navigate('shop'),className:"btn-primary text-lg px-8 py-4"},"Discover Books"))
+  );
+  return h('main',{className:"pt-24 pb-16 min-h-screen"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('div',{className:"mb-12 flex flex-col gap-3"},h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Your Wishlist"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},`${wishlist.length} saved books`)),
+      h('div',{className:"grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"},wishlist.map(book=>h('div',{key:book.id,className:"card group overflow-hidden animate-fade-in"},
+        h('div',{className:"block relative overflow-hidden aspect-[4/5] cursor-pointer",onClick:()=>navigate(`book/${book.id}`)},
+          h('img',{src:book.image,alt:book.title,className:"w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",loading:"lazy"}),
+          h('div',{className:"absolute top-3 left-3"},h('span',{className:`px-2.5 py-1 rounded-full text-xs font-semibold ${COND_COLORS[book.condition]||''}`},book.condition))
+        ),
+        h('div',{className:"p-6"},
+          h('div',{className:"cursor-pointer",onClick:()=>navigate(`book/${book.id}`)},h('h3',{className:"font-semibold text-sm leading-[1.3] tracking-tight hover:text-primary-600 transition-colors mb-2"},book.title)),
+          h('p',{className:"text-xs text-gray-500 dark:text-gray-400 mb-3 leading-relaxed"},book.author),
+          h('div',{className:"flex items-center gap-2 mb-4"},h('span',{className:"text-lg font-bold"},`₹${book.price}`),h('span',{className:"text-sm text-gray-400 line-through"},`₹${book.mrp}`)),
+          h('div',{className:"flex gap-2"},
+            isCart(book.id)?h('button',{onClick:()=>navigate('cart'),className:"flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-green-500 text-white text-sm font-semibold"},h(IconCheck),' In Cart')
+            :h('button',{onClick:()=>addToCart(book),className:"flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600"},h(IconCart),' Add'),
+            h('button',{onClick:()=>toggleWishlist(book),className:"p-2.5 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-500 hover:bg-red-100"},h(IconTrash))
+          )
+        )
+      )))
+    )
+  );
+}
+
+function ContactPage() {
+  const {showToast}=useApp();
+  const [f,setF]=useState({name:'',email:'',subject:'',message:''});
+  const [err,setErr]=useState({});
+  const [ofaq,setOfaq]=useState(null);
+
+  const hc=(e)=>{const{name,value}=e.target;setF(p=>({...p,[name]:value}));if(err[name])setErr(p=>({...p,[name]:''}))};
+  const validate=()=>{const e={};if(!f.name.trim())e.name='Required';if(!f.email.trim())e.email='Required';else if(!/\S+@\S+\.\S+/.test(f.email))e.email='Invalid email';if(!f.subject.trim())e.subject='Required';if(!f.message.trim())e.message='Required';return e};
+  const submit=(e)=>{e.preventDefault();const v=validate();setErr(v);if(Object.keys(v).length===0){showToast('Message sent!','success');setF({name:'',email:'',subject:'',message:''})}}
+
+  return h('main',{className:"pt-24 pb-16 md:pb-24"},
+    h('div',{className:"max-w-7xl mx-auto px-6 md:px-12 lg:px-24"},
+      h('div',{className:"text-center mb-14 flex flex-col gap-6"},h('div',{className:"text-5xl"},"💬"),h('h1',{className:"text-3xl md:text-4xl font-display font-bold gradient-text tracking-tighter leading-[1.1]"},"Get in Touch"),h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed text-lg"},"Have questions? We'd love to hear from you.")),
+      h('div',{className:"grid lg:grid-cols-2 gap-10 mb-24"},
+        h('div',{className:"card p-8 md:p-10"},
+          h('h2',{className:"text-2xl font-display font-bold tracking-tighter leading-[1.1] mb-6"},"Send Us a Message"),
+          h('form',{onSubmit:submit,className:"space-y-4"},
+            h('div',null,h('label',{className:"block font-semibold mb-2"},"Name *"),h('input',{type:"text",name:"name",value:f.name,onChange:hc,placeholder:"Your name",className:`input-field ${err.name?'border-red-500':''}`}),err.name&&h('p',{className:"text-red-500 text-sm mt-1"},err.name)),
+            h('div',null,h('label',{className:"block font-semibold mb-2"},"Email *"),h('input',{type:"email",name:"email",value:f.email,onChange:hc,placeholder:"your@email.com",className:`input-field ${err.email?'border-red-500':''}`}),err.email&&h('p',{className:"text-red-500 text-sm mt-1"},err.email)),
+            h('div',null,h('label',{className:"block font-semibold mb-2"},"Subject *"),h('input',{type:"text",name:"subject",value:f.subject,onChange:hc,placeholder:"What's this about?",className:`input-field ${err.subject?'border-red-500':''}`}),err.subject&&h('p',{className:"text-red-500 text-sm mt-1"},err.subject)),
+            h('div',null,h('label',{className:"block font-semibold mb-2"},"Message *"),h('textarea',{name:"message",value:f.message,onChange:hc,rows:5,placeholder:"Tell us more...",className:`input-field resize-none ${err.message?'border-red-500':''}`}),err.message&&h('p',{className:"text-red-500 text-sm mt-1"},err.message)),
+            h('button',{type:"submit",className:"w-full btn-primary text-lg py-4"},"Send Message ✉️")
+          )
+        ),
+        h('div',{className:"space-y-8"},
+          h('div',{className:"card p-8"},
+            h('h2',{className:"text-2xl font-display font-bold tracking-tighter leading-[1.1] mb-6"},"Contact Info"),
+            [['📧','Email','hello@swaposcholar.in',IconMail],['📱','Phone','+91 98765 43210',IconPhone],['📍','Address','Swapo Scholar Foundation, Sector 14, Gurugram - 122001',IconLocation]].map(([em,lab,val,Icon])=>h('div',{key:lab,className:"flex items-start gap-4 mb-4"},
+              h('div',{className:"w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center shrink-0 text-xl"},em),
+              h('div',null,h('p',{className:"font-semibold"},lab),h('p',{className:"text-sm text-gray-500"},val)))
+            )
+          ),
+          h('div',{className:"card p-8"},h('h3',{className:"font-semibold mb-4"},"Follow Us"),h('div',{className:"flex gap-4"},['📸 Instagram','🐦 Twitter','▶️ YouTube'].map(s=>h('span',{key:s,className:"px-5 py-3 rounded-xl bg-gray-100 dark:bg-gray-700 text-sm font-medium cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition-all"},s))))
+        )
+      ),
+      h('section',null,h('h2',{className:"text-2xl md:text-3xl font-display font-bold gradient-text text-center mb-10 tracking-tighter leading-[1.1]"},"FAQs"),h('div',{className:"max-w-3xl mx-auto space-y-4"},FAQS.map(f=>h('div',{key:f.id,className:"card overflow-hidden"},
+        h('button',{onClick:()=>setOfaq(ofaq===f.id?null:f.id),className:"w-full p-6 text-left flex items-center justify-between gap-4"},h('span',{className:"font-semibold leading-relaxed"},f.q),h('span',{className:`text-2xl transition-transform ${ofaq===f.id?'rotate-45':''}`},"+")),
+        ofaq===f.id&&h('div',{className:"px-6 pb-6 animate-slide-down"},h('p',{className:"text-gray-600 dark:text-gray-400 leading-relaxed"},f.a))
+      ))))
+    )
+  );
+}
+
+// ============ ROUTER ============
+function App() {
+  const [route,setRoute]=useState('home');
+  const [params,setParams]=useState({});
+
+  useEffect(()=>{
+    const handleHash=()=>{
+      const hash=window.location.hash.replace('#/','').replace('#','')||'home';
+      const parts=hash.split('/');
+      const base=parts[0];
+      const p={};
+      if(parts.length>1)p.id=parseInt(parts[1]);
+      // Extract query params from full hash
+      const qIdx=hash.indexOf('?');
+      if(qIdx>-1){
+        const qs=new URLSearchParams(hash.slice(qIdx));
+        qs.forEach((v,k)=>p[k]=v);
+      }
+      if(['home','shop','book','sell','guidance','about','cart','wishlist','contact'].includes(base)||(base.startsWith('book')&&parts.length>1)){
+        setRoute(base);
+        setParams(p);
+      } else {
+        setRoute('home');
+        setParams({});
+      }
+    };
+    handleHash();
+    window.addEventListener('hashchange',handleHash);
+    return ()=>window.removeEventListener('hashchange',handleHash);
+  },[]);
+
+  // Override navigate to also update route state
+  useEffect(()=>{
+    const origNav=window.location.hash;
+  },[]);
+
+  // Patch the navigate function to update route state
+  const {navigate}=useApp();
+  const origNavigate=navigate;
+  useEffect(()=>{
+    // Override navigate in context to update local state
+    const handler=()=>{
+      const hash=window.location.hash.replace('#/','').replace('#','')||'home';
+      const parts=hash.split('/');
+      const base=parts[0];
+      const p={};
+      if(parts.length>1)p.id=parseInt(parts[1]);
+      const qIdx=hash.indexOf('?');
+      if(qIdx>-1){const qs=new URLSearchParams(hash.slice(qIdx));qs.forEach((v,k)=>p[k]=v)}
+      if(['home','shop','book','sell','guidance','about','cart','wishlist','contact'].includes(base)||base.startsWith('book')){
+        setRoute(base);
+        setParams(p);
+      }
+    };
+    window.addEventListener('hashchange',handler);
+    return ()=>window.removeEventListener('hashchange',handler);
+  },[]);
+
+  const renderPage=()=>{
+    switch(route){
+      case'home':return h(HomePage,null);
+      case'shop':return h(ShopPage,null);
+      case'book':return h(BookDetailPage,null);
+      case'sell':return h(SellPage,null);
+      case'guidance':return h(GuidancePage,null);
+      case'about':return h(AboutPage,null);
+      case'cart':return h(CartPage,null);
+      case'wishlist':return h(WishlistPage,null);
+      case'contact':return h(ContactPage,null);
+      default:return h(HomePage,null);
+    }
+  };
+
+  return h('div',{className:"min-h-screen flex flex-col"},
+    h(Navbar,null),
+    h('div',{className:"flex-1"},renderPage()),
+    h(Footer,null),
+    h(Toast,null)
+  );
+}
+
+// ============ RENDER ============
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(h(AppProvider,null,h(App,null)));
+</script>
+</body>
+</html>
