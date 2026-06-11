@@ -57,7 +57,7 @@ export const books = [
     examType: "JEE",
     class: "12",
     description: "Complete coverage of Class 12 physics syllabus. Essential for JEE Main and Advanced preparation.",
-    isbn: "9788177092326",
+    isbn: "9788177092325",
     stock: 2,
     sellerName: "Amit Kumar",
     sellerCollege: "IIT Bombay",
