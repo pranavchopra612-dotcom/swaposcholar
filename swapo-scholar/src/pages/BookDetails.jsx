@@ -3,6 +3,7 @@ import { HiHeart, HiShoppingCart, HiCheck, HiStar, HiUser, HiShieldCheck, HiCloc
 import { useApp } from '../context/AppContext';
 import { books } from '../data/books';
 import BookCard from '../components/BookCard';
+import BookCover from '../components/BookCover';
 
 const conditionColors = {
   Excellent: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400 border-green-300',
@@ -46,7 +47,7 @@ export default function BookDetails() {
         <div className="grid lg:grid-cols-2 gap-8 mb-12">
           <div className="relative">
             <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl">
-              <img src={book.image} alt={book.title} className="w-full h-full object-cover" />
+              <BookCover book={book} />
             </div>
             <button
               onClick={() => toggleWishlist(book)}

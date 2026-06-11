@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { HiTrash, HiMinus, HiPlus, HiShoppingCart, HiArrowLeft } from 'react-icons/hi';
 import { useApp } from '../context/AppContext';
+import BookCover from '../components/BookCover';
 
 export default function Cart() {
   const { cart, removeFromCart, updateQuantity, cartTotal, cartCount, clearCart } = useApp();
@@ -41,7 +42,7 @@ export default function Cart() {
             {cart.map(item => (
               <div key={item.id} className="card p-8 flex gap-6 animate-fade-in">
                 <Link to={`/book/${item.id}`} className="w-20 h-24 md:w-24 md:h-32 rounded-xl overflow-hidden shrink-0">
-                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
+                  <BookCover book={item} />
                 </Link>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">

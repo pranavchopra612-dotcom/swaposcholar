@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { HiHeart, HiShoppingCart, HiStar, HiCheck } from 'react-icons/hi';
 import { useApp } from '../context/AppContext';
+import BookCover from './BookCover';
 
 const conditionColors = {
   Excellent: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-400',
@@ -15,13 +16,10 @@ export default function BookCard({ book }) {
 
   return (
     <div className="card group overflow-hidden animate-fade-in">
-      <Link to={`/book/${book.id}`} className="block relative overflow-hidden aspect-[4/5]">
-        <img
-          src={book.image}
-          alt={book.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
+      <Link to={`/book/${book.id}`} className="block relative overflow-hidden aspect-[4/5] group">
+        <div className="w-full h-full group-hover:scale-105 transition-transform duration-500">
+          <BookCover book={book} />
+        </div>
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${conditionColors[book.condition]}`}>
             {book.condition}
