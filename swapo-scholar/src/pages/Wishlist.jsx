@@ -7,8 +7,8 @@ export default function Wishlist() {
 
   if (wishlist.length === 0) {
     return (
-      <main className="pt-24 pb-24 md:pb-32 min-h-screen">
-        <div className="max-w-3xl mx-auto px-4 text-center py-20">
+    <main className="py-24 md:py-32 min-h-screen">
+        <div className="max-w-3xl mx-auto px-6 md:px-12 lg:px-24 text-center py-20">
           <HiHeart className="w-20 h-20 text-gray-300 dark:text-gray-600 mx-auto mb-6" />
           <h1 className="text-3xl font-display font-bold mb-3">Your Wishlist is Empty</h1>
           <p className="text-gray-500 mb-6">Save books you love and grab them before they sell out!</p>
@@ -43,13 +43,13 @@ export default function Wishlist() {
                 </div>
               </Link>
 
-              <div className="p-4">
-                <Link to={`/book/${book.id}`} className="font-semibold text-sm line-clamp-2 hover:text-primary-600 transition-colors mb-1 block">
+              <div className="p-8">
+                <Link to={`/book/${book.id}`} className="font-semibold text-sm line-clamp-2 hover:text-primary-600 transition-colors mb-2 block">
                   {book.title}
                 </Link>
-                <p className="text-xs text-gray-500 mb-2">{book.author}</p>
+                <p className="text-xs text-gray-500 mb-3">{book.author}</p>
 
-                <div className="flex items-center gap-2 mb-3">
+                <div className="flex items-center gap-2 mb-4">
                   <span className="text-lg font-bold">₹{book.price}</span>
                   <span className="text-sm text-gray-400 line-through">₹{book.mrp}</span>
                 </div>

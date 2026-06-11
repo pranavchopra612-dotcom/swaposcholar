@@ -41,8 +41,8 @@ export default function BookCard({ book }) {
         )}
       </Link>
 
-      <div className="p-6">
-        <div className="flex items-start justify-between gap-2 mb-1">
+      <div className="p-8">
+        <div className="flex items-start justify-between gap-2 mb-2">
           <span className="text-xs font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 px-2 py-0.5 rounded-full">
             {book.examType}
           </span>

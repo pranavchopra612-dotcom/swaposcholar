@@ -28,7 +28,7 @@ export default function HeroSection() {
               <span className="text-sm font-medium text-gray-600 dark:text-gray-300">Trusted by 10,000+ students</span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 animate-slide-up">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6 animate-slide-up">
               Don't Let Great Books{' '}
               <span className="gradient-text">Gather Dust.</span>
             </h1>

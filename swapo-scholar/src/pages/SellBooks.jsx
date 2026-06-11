@@ -63,7 +63,7 @@ export default function SellBooks() {
   };
 
   return (
-    <main className="pt-24 pb-24 md:pb-32">
+    <main className="py-24 md:py-32">
       <div className="max-w-3xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="text-center mb-10">
           <span className="text-5xl mb-4 block">📤</span>

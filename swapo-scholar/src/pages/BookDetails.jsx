@@ -18,8 +18,8 @@ export default function BookDetails() {
 
   if (!book) {
     return (
-      <main className="pt-24 pb-24 md:pb-32">
-        <div className="max-w-7xl mx-auto px-4 text-center py-20">
+    <main className="py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 text-center py-20">
           <span className="text-6xl mb-4 block">😕</span>
           <h1 className="text-3xl font-display font-bold mb-4">Book Not Found</h1>
           <p className="text-gray-500 mb-6">The book you're looking for doesn't exist.</p>
@@ -116,7 +116,7 @@ export default function BookDetails() {
               </button>
             </div>
 
-            <div className="card p-6 space-y-4">
+            <div className="card p-8 space-y-6">
               <h3 className="font-semibold text-lg">Seller Information</h3>
               <div className="flex items-center gap-3 pb-4 border-b border-gray-200 dark:border-gray-700">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold text-lg">
@@ -147,13 +147,13 @@ export default function BookDetails() {
 
         <div className="grid lg:grid-cols-3 gap-8 mb-12">
           <div className="lg:col-span-2">
-            <div className="card p-6">
-              <h2 className="text-xl font-display font-bold mb-4">About the Book</h2>
+            <div className="card p-8">
+              <h2 className="text-xl font-display font-bold mb-6">About the Book</h2>
               <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{book.description}</p>
             </div>
 
             {book.seniorNotes && (
-              <div className="card p-6 mt-6 border-l-4 border-primary-500">
+              <div className="card p-8 mt-8 border-l-4 border-primary-500">
                 <div className="flex items-center gap-2 mb-3">
                   <HiBookOpen className="w-5 h-5 text-primary-500" />
                   <h2 className="text-xl font-display font-bold">Senior's Notes</h2>
@@ -164,8 +164,8 @@ export default function BookDetails() {
             )}
           </div>
 
-          <div className="card p-6">
-            <h2 className="text-xl font-display font-bold mb-4">Book Details</h2>
+          <div className="card p-8">
+            <h2 className="text-xl font-display font-bold mb-6">Book Details</h2>
             <dl className="space-y-3">
               {[
                 ['Title', book.title],

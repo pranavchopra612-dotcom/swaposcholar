@@ -37,7 +37,7 @@ export default function Contact() {
   };
 
   return (
-    <main className="pt-24 pb-24 md:pb-32">
+    <main className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="text-center mb-12">
           <span className="text-5xl mb-4 block">💬</span>
@@ -78,7 +78,7 @@ export default function Contact() {
           </div>
 
           <div className="space-y-6">
-            <div className="card p-6">
+            <div className="card p-8">
               <h2 className="text-2xl font-display font-bold mb-6">Contact Info</h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
@@ -111,7 +111,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="card p-6">
+            <div className="card p-8">
               <h3 className="font-semibold mb-3">Follow Us</h3>
               <div className="flex gap-3">
                 {['📸 Instagram', '🐦 Twitter', '▶️ YouTube'].map(social => (

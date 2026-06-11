@@ -9,7 +9,7 @@ export default function CategoryCard({ category }) {
   return (
     <Link
       to={`/shop?${params.toString()}`}
-      className="card p-6 flex flex-col items-center text-center group hover:-translate-y-1"
+      className="card p-8 flex flex-col items-center text-center group hover:-translate-y-1"
     >
       <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform duration-300`}>
         {category.icon}

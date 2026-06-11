@@ -10,8 +10,8 @@ export default function Cart() {
 
   if (cart.length === 0) {
     return (
-      <main className="pt-24 pb-24 md:pb-32 min-h-screen">
-        <div className="max-w-3xl mx-auto px-4 text-center py-20">
+    <main className="py-24 md:py-32 min-h-screen">
+        <div className="max-w-3xl mx-auto px-6 md:px-12 lg:px-24 text-center py-20">
           <HiShoppingCart className="w-20 h-20 text-gray-300 dark:text-gray-600 mx-auto mb-6" />
           <h1 className="text-3xl font-display font-bold mb-3">Your Cart is Empty</h1>
           <p className="text-gray-500 mb-6">Looks like you haven't added any books yet.</p>
@@ -39,7 +39,7 @@ export default function Cart() {
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
             {cart.map(item => (
-              <div key={item.id} className="card p-4 flex gap-4 animate-fade-in">
+              <div key={item.id} className="card p-8 flex gap-6 animate-fade-in">
                 <Link to={`/book/${item.id}`} className="w-20 h-24 md:w-24 md:h-32 rounded-xl overflow-hidden shrink-0">
                   <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
                 </Link>
@@ -77,7 +77,7 @@ export default function Cart() {
           </div>
 
           <div>
-            <div className="card p-6 sticky top-24">
+            <div className="card p-8 sticky top-24">
               <h2 className="font-display font-bold text-xl mb-4">Order Summary</h2>
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between text-sm">

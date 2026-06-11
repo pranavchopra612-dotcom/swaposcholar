@@ -23,7 +23,7 @@ export default function Home() {
             <h2 className="section-title">Browse by Category</h2>
             <p className="section-subtitle">Find exactly what you need for your exams</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
             {categories.map(cat => (
               <CategoryCard key={cat.id} category={cat} />
             ))}

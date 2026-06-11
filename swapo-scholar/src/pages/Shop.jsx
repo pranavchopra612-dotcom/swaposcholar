@@ -82,7 +82,7 @@ export default function Shop() {
   ];
 
   return (
-    <main className="pt-24 pb-24 md:pb-32">
+    <main className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -116,7 +116,7 @@ export default function Shop() {
 
         <div className="flex gap-8">
           <aside className={`${showFilters ? 'block' : 'hidden'} lg:block w-full lg:w-64 shrink-0`}>
-            <div className="card p-6 space-y-6 sticky top-24">
+            <div className="card p-8 space-y-6 sticky top-24">
               <div>
                 <h3 className="font-semibold mb-3">Search</h3>
                 <input

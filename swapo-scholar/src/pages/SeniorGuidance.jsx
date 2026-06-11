@@ -21,7 +21,7 @@ export default function SeniorGuidance() {
     : seniorStories.filter(s => s.category === activeCategory);
 
   return (
-    <main className="pt-24 pb-24 md:pb-32">
+    <main className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <div className="text-center mb-16">
           <span className="text-5xl mb-4 block">🎓</span>
@@ -50,7 +50,7 @@ export default function SeniorGuidance() {
         <div className="space-y-6 mb-16">
           {filtered.map((story) => (
             <div key={story.id} className="card overflow-hidden">
-              <div className="p-6 md:p-8">
+              <div className="p-8 md:p-10">
                 <div className="flex items-start gap-4 mb-4">
                   <img src={story.avatar} alt={story.name} className="w-16 h-16 rounded-2xl object-cover" loading="lazy" />
                   <div className="flex-1">
@@ -88,7 +88,7 @@ export default function SeniorGuidance() {
                     {story.bookRecommendations && (
                       <div>
                         <h4 className="font-semibold mb-3">📚 Recommended Books</h4>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                           {story.bookRecommendations.map(id => {
                             const book = books.find(b => b.id === id);
                             return book ? <BookCard key={book.id} book={book} /> : null;
@@ -108,9 +108,9 @@ export default function SeniorGuidance() {
             <h2 className="text-3xl font-display font-bold gradient-text mb-2">📚 Study Resources</h2>
             <p className="text-gray-600 dark:text-gray-400">Free resources shared by seniors</p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {studyResources.map(resource => (
-              <div key={resource.id} className="card p-5 flex items-center gap-4 hover:-translate-y-1 transition-transform">
+              <div key={resource.id} className="card p-8 flex items-center gap-4 hover:-translate-y-1 transition-transform">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-400 to-secondary-400 flex items-center justify-center text-white font-bold text-sm">
                   PDF
                 </div>
