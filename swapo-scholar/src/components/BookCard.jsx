@@ -76,27 +76,19 @@ export default function BookCard({ book }) {
           <span className="text-xs font-semibold text-green-600 dark:text-green-400">Save ₹{book.mrp - book.price}</span>
         </div>
 
-        <div className="flex gap-2">
-          {isInCart(book.id) ? (
-            <Link to="/cart" className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-500 text-white text-sm font-semibold hover:bg-green-600 transition-all">
-              <HiCheck className="w-4 h-4" /> In Cart
-            </Link>
-          ) : (
-            <button
-              onClick={() => addToCart(book)}
-              disabled={book.stock === 0}
-              className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-all active:scale-95 disabled:opacity-50"
-            >
-              <HiShoppingCart className="w-4 h-4" /> Add to Cart
-            </button>
-          )}
-          <Link
-            to={`/book/${book.id}`}
-            className="px-4 py-2.5 rounded-xl border-2 border-gray-200 dark:border-gray-600 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
-          >
-            View
+        {isInCart(book.id) ? (
+          <Link to="/cart" className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-500 text-white text-sm font-semibold hover:bg-green-600 transition-all">
+            <HiCheck className="w-4 h-4" /> In Cart
           </Link>
-        </div>
+        ) : (
+          <button
+            onClick={() => addToCart(book)}
+            disabled={book.stock === 0}
+            className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-all active:scale-95 disabled:opacity-50"
+          >
+            <HiShoppingCart className="w-4 h-4" /> Add to Cart
+          </button>
+        )}
       </div>
     </div>
   );
